@@ -5,7 +5,7 @@
 The CPU is the central execution unit. It owns registers and dispatches opcodes via a lookup table.
 
 ### Construction
-- Takes a reference to `AddressBus`
+- Takes references to `AddressBus` and `InterruptAcknowledgeable`
 - Initializes a simplified starting state; it does not execute the Nintendo boot ROM and is not a model-accurate hardware power-up sequence:
   - `AF` = `0x0180` (A=0x01, Zero flag set; the lower four flag bits are masked to zero)
   - `BC` = `0x0013`
@@ -16,7 +16,8 @@ The CPU is the central execution unit. It owns registers and dispatches opcodes 
   - `SP` = `0xFFFE`
   - Master interrupt state = `DISABLED`
   - The register values are selected by this implementation; actual post-boot values vary by Game Boy model
-  - Interrupt servicing, memory-mapped interrupt registers, and sound are not yet implemented
+  - Interrupt entry and memory-mapped interrupt registers are implemented with limitations described in
+    [Interrupt subsystem](08-interrupts.md); sound is not implemented
 
 ### Execution Model
 The CPU runs on a single public method: `Step()`
@@ -25,13 +26,21 @@ The CPU runs on a single public method: `Step()`
 Step() {
     1. Resume current coroutine (co_yield or co_return)
     2. If coroutine not done → return (multi-cycle instruction)
-    3. Promote a pending master-interrupt enable after the instruction following EI completes
+    3. Promote master-interrupt enable if it was pending before resuming and remains pending
     4. Read next opcode from memory at PC
     5. Increment PC
-    6. Fetch next handler from opcode table
-    7. Start new coroutine
+    6. If continuing a CB prefix, select the extended handler and return
+    7. Select the base opcode handler
+    8. If master interrupts are enabled and a request is pending, replace that handler
+       with the shared interrupt-entry coroutine
 }
 ```
+
+The selected coroutine begins executing on the next `Step()`. The decision to begin interrupt entry happens after
+opcode fetch and PC increment; the entry coroutine compensates by decrementing PC. It clears IME and selects
+the pending source immediately before the low-byte stack write, then sets the vector and acknowledges that source.
+No pending source at that point selects `0x0000` without acknowledgement. See
+[Interrupt subsystem](08-interrupts.md) for sequencing and accuracy limitations.
 
 ### Opcode Dispatch
 - `std::array<OpcodeHandler, 256>` mapping each opcode to its mnemonic and coroutine factory
@@ -70,15 +79,15 @@ All CPU registers. Uses a layered design with backing storage and `Register<T>` 
 
 ### Special Registers
 - `instructionRegister` — internal latch for the current opcode; it is not the hardware `B` register
-- `interruptEnableRegister` — unused storage only; it is not the memory-mapped Game Boy `IE` register (and `IFF` is not LR35902 terminology)
+- IE and IF are owned by `InterruptController`, not `CpuRegisters`.
 - `masterInterruptState` — master interrupt-enable state:
   - `DISABLED` — interrupt handling is disabled (the initial state)
   - `PENDING` — `EI` has requested enabling after its required delay
   - `ENABLED` — interrupt handling is enabled
 
 `EI` first sets the state to `PENDING`. `Cpu::Step()` promotes it to `ENABLED` after the complete subsequent instruction,
-including all emulated cycles of a multi-cycle instruction. This models the EI delay only; interrupt requests and
-interrupt servicing are not implemented.
+including all emulated cycles of a multi-cycle handler. For a CB-prefixed instruction, the current scheduler promotes
+the state when the prefix handler completes, before the extended handler executes; this remains an accuracy limitation.
 `DI` immediately sets the state to `DISABLED`, cancelling a pending `EI` enable.
 
 ## CpuFlags (`emulatorlib/include/emulatorlib/cpu_flags.h`, `emulatorlib/src/cpu_flags.cpp`)
@@ -109,9 +118,10 @@ named flag values remain defined in `cpu_flags.cpp`.
 
 A template wrapper `Register<T>` that applies a mask to selected operations:
 - `value` — reference to backing storage
-- `mask` — bits that are writable/readable
+- `mask` — bits retained by masked writes and conversions
+- `unmaskedBitsDefaultToOne` — when true, conversion to `T` synthesizes ones outside the mask
 - Assignment, `+=`, `-=`, `&=`, `|=`, and `^=` apply the mask; `+` and `-` perform arithmetic on the masked current value, then mask the result
-- Conversion to `T` returns `value & mask`
+- Conversion to `T` returns `value & mask` by default; the optional read behavior is described in [Registers](09-registers.md)
 - `LowerByteAsRegister()` / `UpperByteAsRegister()` — expose byte sub-registers (only for `Register16Bit`)
 - Post-increment/decrement and comparisons operate directly on backing values
 - `PrintTo(const Register&, std::ostream*)` — Google Test diagnostic printer; formats the backing value as

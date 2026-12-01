@@ -7,11 +7,16 @@
 
 ## Test Infrastructure
 
-### Mock Objects (`emulatorlib/include/emulatorlib/test/`)
+### Mock Objects (`emulatorlib/mocks/include/emulatorlib/test/`)
 
 - **`AddressBusAddressableMock`** — Google Mock of `AddressBusAddressable` interface
     - `MOCK_METHOD(void, WriteToAddress, (uint16_t, std::byte), (override, noexcept))`
     - `MOCK_METHOD(std::byte, ReadFromAddress, (uint16_t), (const, override, noexcept))`
+
+- **`InterruptAcknowledgeableMock`** — Google Mock of `InterruptAcknowledgeable`
+    - Header: `emulatorlib/mocks/include/emulatorlib/test/interrupt_acknowedgable_mock.h`
+    - Mocks `Acknowledge(Interrupt) noexcept` and `HighestPriorityPending() const`
+    - Used by CPU and instruction tests to isolate interrupt selection
 
 - **`ProgramStub`** — Simulates ROM/memory for instruction testing
     - Implements `AddressBusAddressable`
@@ -25,9 +30,10 @@
 class InstructionTestBase : public ::testing::Test {
 protected:
     testing::NiceMock<AddressBusAddressableMock> m_addressableMock;
+    testing::NiceMock<InterruptAcknowledgeableMock> m_interruptAcknowledgeableMock;
     ProgramStub m_program{0x100};
     AddressBus m_bus{{m_addressableMock, m_program}};
-    Cpu m_cpu{m_bus};
+    Cpu m_cpu{m_bus, m_interruptAcknowledgeableMock};
 };
 ```
 
@@ -47,8 +53,23 @@ protected:
 | `cartridge_test.cpp`                                        | ROM loading, data access                                                                 |
 | `cartridge_header_test.cpp`                                 | Nintendo logo, title, cartridge type, ROM size, checksum validation                      |
 | `ram_test.cpp`                                              | Initial RAM contents and read/write access                                               |
-| `masked_register_test.cpp`                                  | Register mask enforcement, including XOR assignment, and byte sub-register propagation   |
+| `masked_register_test.cpp`                                  | Register masks, synthesized read-one bits, XOR assignment, and byte sub-register propagation   |
 | `flag_helpers_test.cpp`                                     | Addition, subtraction, AND, OR, and XOR flag calculations                                |
+
+### Interrupt Tests (`emulatorlib/test/src/interrupt/`)
+
+| File | Tests |
+|------|-------|
+| `interrupt_test.cpp` | Compile-time assertions for the five source masks |
+| `interrupt_controller_test.cpp` | IF read-one bits, full-byte IE readback, requests/acknowledgements, IE gating, priority, and upper-bit-only IE regression |
+| `cpu_interrupt_handling_test.cpp` | Entry sequence for all five vectors, IME clearing, stack writes, late VBlank selection, and cancellation to `0x0000` |
+
+The CPU interrupt fixture connects a real controller to both the bus and CPU. Stack accesses use a mock;
+it does not verify a complete interrupt-and-return round trip. The late-VBlank regression requests VBlank after
+the high-byte push, then checks the VBlank destination and that Joypad remains requested. Cancellation tests clear
+IF or disable IE between CPU steps. Stack-write-induced IE changes (`ie_push`), HALT interactions, and sub-M-cycle
+timing still need coverage; passing these unit tests does not establish full hardware accuracy. See
+[Interrupt subsystem](08-interrupts.md).
 
 ### Instruction Tests (`emulatorlib/test/src/instructions_tests/`)
 

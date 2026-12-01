@@ -1,6 +1,7 @@
 #include "emulatorlib/address_bus.h"
 #include "emulatorlib/cartridge.h"
 #include "emulatorlib/cpu.h"
+#include "emulatorlib/interrupt/interrupt_controller.h"
 #include "emulatorlib/ram.h"
 #include "utilitylib/byte_utils.h"
 
@@ -42,9 +43,10 @@ int main(int argc, char * argv[])
 
     EmulatorLib::Cartridge cartridge(romFilePath);
     EmulatorLib::Ram ram;
+    EmulatorLib::InterruptController interruptController;
 
-    EmulatorLib::AddressBus addressBus{std::vector<std::reference_wrapper<EmulatorLib::AddressBusAddressable>>{std::ref(cartridge), std::ref(ram)}};
-    EmulatorLib::Cpu cpu{addressBus};
+    EmulatorLib::AddressBus addressBus{std::vector<std::reference_wrapper<EmulatorLib::AddressBusAddressable>>{std::ref(cartridge), std::ref(ram), std::ref(interruptController)}};
+    EmulatorLib::Cpu cpu{addressBus, interruptController};
 
     try
     {

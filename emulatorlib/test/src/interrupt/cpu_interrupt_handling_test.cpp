@@ -27,7 +27,7 @@ struct InterruptDestinationPair
 
 } // namespace
 
-class CpuInterruptHandlingTest : public ::testing::TestWithParam<InterruptDestinationPair>
+class CpuInterruptHandlingTest : public ::testing::Test
 {
 protected:
     void SetUp() override
@@ -46,7 +46,11 @@ protected:
     Cpu m_cpu{m_bus, m_interruptController};
 };
 
-TEST_P(CpuInterruptHandlingTest, HandlingInterrupt)
+class CpuInterruptHandlingParamTest : public CpuInterruptHandlingTest, public ::testing::WithParamInterface<InterruptDestinationPair>
+{
+};
+
+TEST_P(CpuInterruptHandlingParamTest, HandlingInterrupt)
 {
     [[maybe_unused]] const auto [interrupt, destination] = GetParam();
 
@@ -83,23 +87,121 @@ TEST_P(CpuInterruptHandlingTest, HandlingInterrupt)
     ASSERT_THAT(m_cpu.Registers().instructionRegister, ::testing::Eq(0x00_b));
     ASSERT_THAT(m_cpu.Registers().programCounter, ::testing::Eq(0x102));
     ASSERT_THAT(m_cpu.Registers().stackPointer, ::testing::Eq(0xFFFC));
+    ASSERT_THAT(m_cpu.Registers().masterInterruptState, ::testing::Eq(MasterInterruptState::ENABLED));
 
     EXPECT_CALL(m_addressableMock, WriteToAddress(0xFFFC, 0x02_b));
     m_cpu.Step();
     ASSERT_THAT(m_cpu.Registers().instructionRegister, ::testing::Eq(0x00_b));
     ASSERT_THAT(m_cpu.Registers().programCounter, ::testing::Eq(destination));
+    ASSERT_THAT(m_cpu.Registers().masterInterruptState, ::testing::Eq(MasterInterruptState::DISABLED));
 
     m_cpu.Step();
     ASSERT_THAT(m_cpu.Registers().instructionRegister, ::testing::Eq(0xD9_b));
     ASSERT_THAT(m_cpu.Registers().programCounter, ::testing::Eq(destination + 1));
 }
 
-INSTANTIATE_TEST_SUITE_P(CpuInterruptHandlingTest, CpuInterruptHandlingTest,
+INSTANTIATE_TEST_SUITE_P(CpuInterruptHandlingTest, CpuInterruptHandlingParamTest,
                          ::testing::Values(
                              InterruptDestinationPair{Interrupt::VBlank, 0x40},
                              InterruptDestinationPair{Interrupt::Lcd, 0x48},
                              InterruptDestinationPair{Interrupt::Timer, 0x50},
                              InterruptDestinationPair{Interrupt::Serial, 0x58},
                              InterruptDestinationPair{Interrupt::Joypad, 0x60}));
+
+TEST_F(CpuInterruptHandlingTest, HighPriorityInterruptComesDuringInterruptHandling_HandlesHigherPriorityInterrupt)
+{
+    // Loading 0x101
+    m_cpu.Step();
+    // Loading 0x102
+    m_cpu.Step();
+
+    // Enable all interrupts
+    m_interruptController.WriteToAddress(0xFFFF, 0x1F_b);
+    m_interruptController.RequestInterrupt(Interrupt::Joypad);
+    m_cpu.Registers().masterInterruptState = MasterInterruptState::ENABLED;
+    m_cpu.Step();
+    m_cpu.Step();
+    m_cpu.Step();
+
+    m_interruptController.RequestInterrupt(Interrupt::VBlank);
+    m_cpu.Step();
+    m_cpu.Step();
+    ASSERT_THAT(m_cpu.Registers().programCounter, ::testing::Eq(0x40));
+
+    m_cpu.Step();
+    ASSERT_THAT(m_cpu.Registers().instructionRegister, ::testing::Eq(0xD9_b));
+    ASSERT_THAT(m_cpu.Registers().programCounter, ::testing::Eq(0x41));
+}
+
+TEST_F(CpuInterruptHandlingTest, VBlankRequestedAfterHighBytePush_HandlesVBlankBeforeJoypad)
+{
+    m_cpu.Step();
+    m_cpu.Step();
+
+    m_interruptController.WriteToAddress(0xFFFF, 0x1F_b);
+    m_interruptController.RequestInterrupt(Interrupt::Joypad);
+    m_cpu.Registers().masterInterruptState = MasterInterruptState::ENABLED;
+    m_cpu.Step();
+    m_cpu.Step();
+    m_cpu.Step();
+
+    EXPECT_CALL(m_addressableMock, WriteToAddress(0xFFFD, 0x01_b));
+    m_cpu.Step();
+    m_interruptController.RequestInterrupt(Interrupt::VBlank);
+
+    EXPECT_CALL(m_addressableMock, WriteToAddress(0xFFFC, 0x02_b));
+    m_cpu.Step();
+    EXPECT_THAT(m_cpu.Registers().programCounter, ::testing::Eq(0x40));
+    EXPECT_THAT(m_interruptController.ReadFromAddress(0xFF0F), ::testing::Eq(0xF0_b));
+
+    m_cpu.Step();
+    ASSERT_THAT(m_cpu.Registers().instructionRegister, ::testing::Eq(0xD9_b));
+    ASSERT_THAT(m_cpu.Registers().programCounter, ::testing::Eq(0x41));
+}
+
+TEST_F(CpuInterruptHandlingTest, InterruptIsCleared_DuringInterruptHandlerExecution_ContinuesExecutionFrom0000)
+{
+    m_cpu.Step();
+    m_cpu.Step();
+
+    m_interruptController.WriteToAddress(0xFFFF, 0x1F_b);
+    m_interruptController.RequestInterrupt(Interrupt::VBlank);
+    m_cpu.Registers().masterInterruptState = MasterInterruptState::ENABLED;
+    m_cpu.Step();
+    m_cpu.Step();
+    m_cpu.Step();
+
+    m_interruptController.Acknowledge(Interrupt::VBlank);
+    m_cpu.Step();
+    m_cpu.Step();
+    ASSERT_THAT(m_cpu.Registers().programCounter, ::testing::Eq(0x0000));
+
+    m_cpu.Step();
+    ASSERT_THAT(m_cpu.Registers().instructionRegister, ::testing::Eq(0x00_b));
+    ASSERT_THAT(m_cpu.Registers().programCounter, ::testing::Eq(0x0001));
+}
+
+TEST_F(CpuInterruptHandlingTest, InterruptIsDisabled_DuringInterruptHandlerExecution_ContinuesExecutionFrom0000)
+{
+    m_cpu.Step();
+    m_cpu.Step();
+
+    m_interruptController.WriteToAddress(0xFFFF, 0x1F_b);
+    m_interruptController.RequestInterrupt(Interrupt::VBlank);
+    m_cpu.Registers().masterInterruptState = MasterInterruptState::ENABLED;
+    m_cpu.Step();
+    m_cpu.Step();
+    m_cpu.Step();
+
+    m_interruptController.WriteToAddress(0xFFFF, 0x00_b);
+    m_cpu.Step();
+    m_cpu.Step();
+    ASSERT_THAT(m_cpu.Registers().programCounter, ::testing::Eq(0x0000));
+
+    m_cpu.Step();
+    ASSERT_THAT(m_cpu.Registers().instructionRegister, ::testing::Eq(0x00_b));
+    ASSERT_THAT(m_cpu.Registers().programCounter, ::testing::Eq(0x0001));
+}
+
 
 } // namespace EmulatorLib::Test

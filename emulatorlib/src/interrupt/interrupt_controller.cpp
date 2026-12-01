@@ -56,7 +56,7 @@ void InterruptController::Acknowledge(Interrupt interrupt) noexcept
     m_interruptRequested &= ~std::byte{std::to_underlying(interrupt)};
 }
 
-auto InterruptController::HighestPriorityPending() -> std::optional<Interrupt>
+auto InterruptController::HighestPriorityPending() const -> std::optional<Interrupt>
 {
     const auto pendingInterrupts = (m_interruptEnable & m_interruptRequested);
 
@@ -85,7 +85,12 @@ auto InterruptController::HighestPriorityPending() -> std::optional<Interrupt>
         return Interrupt::Serial;
     }
 
-    return Interrupt::Joypad;
+    if ((pendingInterrupts & std::byte{std::to_underlying(Interrupt::Joypad)}) != 0x00_b)
+    {
+        return Interrupt::Joypad;
+    }
+
+    return std::nullopt;
 }
 
 } // namespace EmulatorLib

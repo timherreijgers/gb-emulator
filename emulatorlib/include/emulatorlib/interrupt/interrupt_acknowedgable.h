@@ -23,7 +23,7 @@ public:
     InterruptAcknowledgeable& operator=(InterruptAcknowledgeable&&) = delete;
 
     virtual void Acknowledge(Interrupt interrupt) noexcept = 0;
-    virtual auto HighestPriorityPending() -> std::optional<Interrupt> = 0;
+    virtual auto HighestPriorityPending() const -> std::optional<Interrupt> = 0;
 };
 
 } // namespace EmulatorLib

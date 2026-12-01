@@ -20,6 +20,7 @@ struct Register
 {
     T& value;
     T mask = static_cast<T>(UtilityLib::numeric_limits<T>::max());
+    bool unmaskedBitsDefaultToOne = false;
 
     constexpr auto operator=(std::remove_cvref_t<T> t) -> Register&
     {
@@ -30,7 +31,7 @@ struct Register
 
     constexpr operator T() const noexcept
     {
-        return value & mask;
+        return static_cast<T>((value & mask) | (unmaskedBitsDefaultToOne ? static_cast<T>(~mask) : T{}));
     }
 
     [[nodiscard]] constexpr auto operator+(const T& other) const noexcept -> T
