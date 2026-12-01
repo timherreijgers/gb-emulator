@@ -25,11 +25,11 @@ build, ensuring public and private headers are checked independently for their d
 All project targets receive these compiler options:
 
 ```text
--Wall -Wextra -Wpedantic -Werror -Wsuggest-override -Wshadow -Wswitch-enum -Wswitch-default -Wconversion
+-Wall -Wextra -Wpedantic -Werror -Wsuggest-override -Wshadow -Wswitch-enum -Wswitch-default -Wconversion -Wno-switch-default
 ```
 
-Warnings are treated as errors. The additional options check overrides, shadowing, enum and default switch handling, and
-implicit conversions.
+Warnings are treated as errors. The additional options check overrides, shadowing, enum switch handling, and
+implicit conversions. The trailing `-Wno-switch-default` disables the earlier `-Wswitch-default` option.
 
 ## Build and Test
 

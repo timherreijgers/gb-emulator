@@ -18,18 +18,18 @@ namespace EmulatorLib
 namespace
 {
 
-[[nodiscard]] constexpr auto GetInterruptHandler(Interrupt interrupt) noexcept -> OpcodeHandler
-{
-    switch (interrupt)
-    {
-    case Interrupt::VBlank: return OpcodeHandler{"ISR_VBlank", VBlankInterruptHandler};
-    case Interrupt::Lcd: return OpcodeHandler{"ISR_LCD", LcdInterruptHandler};
-    case Interrupt::Timer: return OpcodeHandler{"ISR_TIMER", TimerInterruptHandler};
-    case Interrupt::Serial: return OpcodeHandler{"ISR_Serial", SerialInterruptHandler};
-    case Interrupt::Joypad: return OpcodeHandler{"ISR_Joypad", JoypadInterruptHandler};
-    }
-    return OpcodeHandler{"ISR_Uknown", UnimplementedOpcode};
-}
+// [[nodiscard]] constexpr auto GetInterruptHandler(Interrupt interrupt) noexcept -> OpcodeHandler
+// {
+//     switch (interrupt)
+//     {
+//     case Interrupt::VBlank: return OpcodeHandler{"ISR_VBlank", VBlankInterruptHandler};
+//     case Interrupt::Lcd: return OpcodeHandler{"ISR_LCD", LcdInterruptHandler};
+//     case Interrupt::Timer: return OpcodeHandler{"ISR_TIMER", TimerInterruptHandler};
+//     case Interrupt::Serial: return OpcodeHandler{"ISR_Serial", SerialInterruptHandler};
+//     case Interrupt::Joypad: return OpcodeHandler{"ISR_Joypad", JoypadInterruptHandler};
+//     }
+//     return OpcodeHandler{"ISR_Uknown", UnimplementedOpcode};
+// }
 
 } // namespace
 
@@ -96,9 +96,12 @@ void Cpu::Step()
             return;
         }
 
-        const auto interruptHandler = GetInterruptHandler(*pending);
-        m_handler = interruptHandler.handler(m_bus, m_registers);
-        m_interruptAcknowledgeable.Acknowledge(*pending);
+        const auto interruptHandler = [&](AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+            return InterruptHandler(m_interruptAcknowledgeable, addressBus, cpuRegisters);
+        };
+
+        // const auto interruptHandler = GetInterruptHandler(*pending);
+        m_handler = interruptHandler(m_bus, m_registers);
     }
 }
 

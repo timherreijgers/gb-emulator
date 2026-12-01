@@ -3,7 +3,9 @@
 ## AddressBus (`emulatorlib/include/emulatorlib/address_bus.h`, `emulatorlib/src/address_bus.cpp`)
 
 The address bus connects the CPU to the registered `AddressBusAddressable` objects. The current project connects a
-cartridge and work RAM; it does not yet model the complete Game Boy address map or memory-mapped I/O.
+cartridge, work RAM, and an `InterruptController` in `main.cpp`.
+The controller exposes IF at `0xFF0F` and IE at `0xFFFF`, but the complete Game Boy address map is not implemented.
+See [Interrupt subsystem](08-interrupts.md) for its interfaces and current limitations.
 
 ### Design
 - Constructor takes `std::vector<std::reference_wrapper<AddressBusAddressable>> devices`

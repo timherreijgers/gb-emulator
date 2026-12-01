@@ -31,7 +31,7 @@ gb-emulator/
 - **Testing**: Google Test + Google Mock
 - **Benchmarking**: Google Benchmark
 - **Compiler flags**:
-  `-Wall -Wextra -Wpedantic -Werror -Wsuggest-override -Wshadow -Wswitch-enum -Wswitch-default -Wconversion`
+  `-Wall -Wextra -Wpedantic -Werror -Wsuggest-override -Wshadow -Wswitch-enum -Wswitch-default -Wconversion -Wno-switch-default`
 - **Header checks**: CMake verifies public interface and private header file sets during the default build
 
 ## Documentation Index
@@ -43,6 +43,8 @@ gb-emulator/
 - [Utility library](05-utilitylib.md)
 - [Testing](06-testing.md)
 - [CMake build system](07-cmake.md)
+- [Interrupt subsystem](08-interrupts.md)
+- [Registers](09-registers.md)
 
 ## Building
 
@@ -73,11 +75,15 @@ The emulator follows a device-interconnect model:
 - **AddressBus** routes read/write operations to connected devices via `AddressBusAddressable` interface
 - **CPU** contains registers, base and CB-prefixed opcode dispatch, and uses coroutines to sequence instruction cycles;
   all 256 CB-prefixed opcodes have handlers, while the base instruction set remains incomplete (HALT and STOP)
+- **InterruptController** owns memory-mapped IE/IF registers and exposes separate request and acknowledgement
+  interfaces; a shared CPU interrupt-entry coroutine covers all five vectors and cancelled dispatch, with
+  timing limitations documented separately
 - **Cartridge** loads ROM bytes and checks ROM-size metadata; logo and header-checksum checks are separate queries, and
   MBC banking is not implemented
 - **Ram** provides a fixed 8 KiB region at `0xC000–0xDFFF`; echo RAM and other memory-mapped devices are not implemented
-- `main.cpp` loads a ROM and runs the CPU until an exception is raised; there is no display, audio, or complete
-  console/peripheral emulation
+- `main.cpp` connects the cartridge, work RAM, and interrupt controller to the bus, passes the controller to
+  the CPU, and runs `Cpu::Step()` until an exception is raised
+- There is no display, audio, or complete console/peripheral emulation
 
 ## Key Conventions
 

@@ -9,6 +9,7 @@
 #include "emulatorlib/interrupt/interrupt_acknowedgable.h"
 #include "emulatorlib/interrupt/interrupt_requestable.h"
 #include "emulatorlib/register.h"
+#include <utilitylib/integral_suffixes.h>
 
 namespace EmulatorLib
 {
@@ -24,10 +25,12 @@ public:
 
     void RequestInterrupt(Interrupt interrupt) noexcept override;
     void Acknowledge(Interrupt interrupt) noexcept override;
-    auto HighestPriorityPending() -> std::optional<Interrupt> override;
+    auto HighestPriorityPending() const -> std::optional<Interrupt> override;
 
 private:
-    std::byte m_interruptRequested = 0x00_b;
+    std::byte m_interruptRequestedBacking = 0x00_b;
+
+    Register8Bit m_interruptRequested{m_interruptRequestedBacking, 0x1F_b, true};
     std::byte m_interruptEnable = 0x00_b;
 };
 

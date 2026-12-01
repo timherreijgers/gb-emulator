@@ -16,7 +16,7 @@ class InterruptAcknowledgeableMock : public InterruptAcknowledgeable
 {
 public:
     MOCK_METHOD(void, Acknowledge, (Interrupt), (override, noexcept));
-    MOCK_METHOD(std::optional<Interrupt>, HighestPriorityPending, (), (override));
+    MOCK_METHOD(std::optional<Interrupt>, HighestPriorityPending, (), (const, override));
 };
 
 } // namespace EmulatorLib

@@ -59,6 +59,14 @@ TEST(MaskedRegister8BitTest, Add_DoesNotCarryFromMaskedBits)
     ASSERT_THAT(backing, ::testing::Eq(0x00_b));
 }
 
+TEST(MaskedRegister8BitTest, Read_WhenUnmaskedBitsDefaultToOne_ReturnsOnesForUnmaskedBits)
+{
+    auto backing = 0x00_b;
+    Register8Bit reg{backing, 0x0F_b, true};
+
+    ASSERT_THAT(static_cast<std::byte>(reg), ::testing::Eq(0xF0_b));
+}
+
 TEST(MaskedRegister8BitTest, Xor_AppliesMask)
 {
     auto backing = 0xF5_b;
