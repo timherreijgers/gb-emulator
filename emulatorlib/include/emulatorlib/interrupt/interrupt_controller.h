@@ -30,7 +30,7 @@ public:
 private:
     std::byte m_interruptRequestedBacking = 0x00_b;
 
-    Register8Bit m_interruptRequested{m_interruptRequestedBacking, 0x1F_b, true};
+    Register8Bit m_interruptRequested{m_interruptRequestedBacking, 0x1F_b, UnmaskedBitValue::ONE};
     std::byte m_interruptEnable = 0x00_b;
 };
 

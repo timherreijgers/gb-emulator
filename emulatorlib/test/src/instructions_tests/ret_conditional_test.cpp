@@ -29,7 +29,8 @@ protected:
     {
         m_program.WriteProgram({GetParam().instruction});
         m_cpu.Registers().stackPointer = 0xFFF0;
-        EXPECT_CALL(m_addressableMock, ReadFromAddress(::testing::Le(0x7FFF))).WillRepeatedly(::testing::Return(0x00_b));
+        EXPECT_CALL(m_addressableMock, ReadFromAddress(::testing::Le(0x7FFF)))
+            .WillRepeatedly(::testing::Return(0x00_b));
     }
 };
 

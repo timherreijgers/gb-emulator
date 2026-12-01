@@ -58,20 +58,12 @@ TEST_P(SubWithBorrowTest, SubtractingTwoNumbers_ReturnsCorrectBorrowBits)
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    SubWithBorrowTest,
-    SubWithBorrowTest,
-    ::testing::Values(
-        SubWithBorrowTestParam{0u, 0u, 0b00000000},
-        SubWithBorrowTestParam{255u, 0u, 0b00000000},
-        SubWithBorrowTestParam{10u, 5u, 0b00000101},
-        SubWithBorrowTestParam{5u, 3u, 0b00000010},
-        SubWithBorrowTestParam{15u, 1u, 0b00000000},
-        SubWithBorrowTestParam{127u, 1u, 0b00000000},
-        SubWithBorrowTestParam{128u, 128u, 0b00000000},
-        SubWithBorrowTestParam{170u, 85u, 0b01010101},
-        SubWithBorrowTestParam{100u, 100u, 0b00000000},
-        SubWithBorrowTestParam{0u, 1u, 0b11111111},
-        SubWithBorrowTestParam{1u, 255u, 0b11111110},
-        SubWithBorrowTestParam{100u, 200u, 0b10011000}));
+    SubWithBorrowTest, SubWithBorrowTest,
+    ::testing::Values(SubWithBorrowTestParam{0u, 0u, 0b00000000}, SubWithBorrowTestParam{255u, 0u, 0b00000000},
+                      SubWithBorrowTestParam{10u, 5u, 0b00000101}, SubWithBorrowTestParam{5u, 3u, 0b00000010},
+                      SubWithBorrowTestParam{15u, 1u, 0b00000000}, SubWithBorrowTestParam{127u, 1u, 0b00000000},
+                      SubWithBorrowTestParam{128u, 128u, 0b00000000}, SubWithBorrowTestParam{170u, 85u, 0b01010101},
+                      SubWithBorrowTestParam{100u, 100u, 0b00000000}, SubWithBorrowTestParam{0u, 1u, 0b11111111},
+                      SubWithBorrowTestParam{1u, 255u, 0b11111110}, SubWithBorrowTestParam{100u, 200u, 0b10011000}));
 
 } // namespace UtilityLib::Test

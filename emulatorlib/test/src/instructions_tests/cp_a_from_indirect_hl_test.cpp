@@ -134,8 +134,7 @@ TEST_F(CpAIndirectTest, ExecutingOpCode_SetsCarryTo1)
     m_cpu.Step();
     m_cpu.Step();
     m_cpu.Step();
-    ASSERT_THAT(m_cpu.Registers().flags,
-                ::testing::Eq(CpuFlags::Subtract.AsByte() | CpuFlags::Carry.AsByte()));
+    ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq(CpuFlags::Subtract.AsByte() | CpuFlags::Carry.AsByte()));
 }
 
 TEST_F(CpAIndirectTest, ExecutingOpCode_SetsHalfCarryAndCarry)

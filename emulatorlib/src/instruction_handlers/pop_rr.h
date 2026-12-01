@@ -16,7 +16,8 @@ namespace EmulatorLib
 {
 
 template <ReturnsRegister16Bit WriteLocation>
-constexpr auto ExecutePopRr = [](const AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+constexpr auto ExecutePopRr
+    = [](const AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
     cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.stackPointer++);
     co_yield std::monostate{};
 

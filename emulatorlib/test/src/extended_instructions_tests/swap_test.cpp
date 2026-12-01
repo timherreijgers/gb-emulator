@@ -27,10 +27,7 @@ struct SwapInstruction
 class SwapTest : public InstructionTestBase, public ::testing::WithParamInterface<SwapInstruction>
 {
 protected:
-    void SetUp() override
-    {
-        m_program.WriteProgram({0xCB_b, GetParam().instruction});
-    }
+    void SetUp() override { m_program.WriteProgram({0xCB_b, GetParam().instruction}); }
 };
 
 TEST_P(SwapTest, ExecutingOpcode)
@@ -85,18 +82,16 @@ TEST_P(SwapTest, ExecutingOpcode_ClearsFlags)
     ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq(0x00_b));
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    SwapTest, SwapTest,
-    ::testing::Values(
-        SwapInstruction{0x30_b, FunctionWrapper8Bit<RegisterB>()},
-        SwapInstruction{0x31_b, FunctionWrapper8Bit<RegisterC>()},
-        SwapInstruction{0x32_b, FunctionWrapper8Bit<RegisterD>()},
-        SwapInstruction{0x33_b, FunctionWrapper8Bit<RegisterE>()},
-        SwapInstruction{0x34_b, FunctionWrapper8Bit<RegisterH>()},
-        SwapInstruction{0x35_b, FunctionWrapper8Bit<RegisterL>()},
-        SwapInstruction{0x37_b, FunctionWrapper8Bit<RegisterA>()}),
-    [](const testing::TestParamInfo<SwapTest::ParamType>& info) {
-        return std::string{ExtendedOpCodeToInstructionName(info.param.instruction)};
-    });
+INSTANTIATE_TEST_SUITE_P(SwapTest, SwapTest,
+                         ::testing::Values(SwapInstruction{0x30_b, FunctionWrapper8Bit<RegisterB>()},
+                                           SwapInstruction{0x31_b, FunctionWrapper8Bit<RegisterC>()},
+                                           SwapInstruction{0x32_b, FunctionWrapper8Bit<RegisterD>()},
+                                           SwapInstruction{0x33_b, FunctionWrapper8Bit<RegisterE>()},
+                                           SwapInstruction{0x34_b, FunctionWrapper8Bit<RegisterH>()},
+                                           SwapInstruction{0x35_b, FunctionWrapper8Bit<RegisterL>()},
+                                           SwapInstruction{0x37_b, FunctionWrapper8Bit<RegisterA>()}),
+                         [](const testing::TestParamInfo<SwapTest::ParamType>& info) {
+                             return std::string{ExtendedOpCodeToInstructionName(info.param.instruction)};
+                         });
 
 } // namespace EmulatorLib::Test

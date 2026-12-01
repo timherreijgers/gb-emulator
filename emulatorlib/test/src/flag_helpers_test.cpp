@@ -30,8 +30,8 @@ TEST(FlagHelpersTest, ApplyingSubtractionFlags_SetsZeroHalfCarryAndCarryAndSetsS
 
     ApplySubtractionFlags(registers, 0x00_b, 0x88_b);
 
-    ASSERT_THAT(registers.flags,
-                ::testing::Eq(CpuFlags::Zero.AsByte() | CpuFlags::HalfCarry.AsByte() | CpuFlags::Carry.AsByte() | CpuFlags::Subtract.AsByte()));
+    ASSERT_THAT(registers.flags, ::testing::Eq(CpuFlags::Zero.AsByte() | CpuFlags::HalfCarry.AsByte()
+                                               | CpuFlags::Carry.AsByte() | CpuFlags::Subtract.AsByte()));
 }
 
 TEST(FlagHelpersTest, ApplyingAndFlags_SetsZeroHalfCarry)
@@ -41,8 +41,7 @@ TEST(FlagHelpersTest, ApplyingAndFlags_SetsZeroHalfCarry)
 
     ApplyAndFlags(registers, 0x00_b, 0x88_b);
 
-    ASSERT_THAT(registers.flags,
-                ::testing::Eq(CpuFlags::Zero.AsByte() | CpuFlags::HalfCarry.AsByte()));
+    ASSERT_THAT(registers.flags, ::testing::Eq(CpuFlags::Zero.AsByte() | CpuFlags::HalfCarry.AsByte()));
 }
 
 TEST(FlagHelpersTest, ApplyingOrFlags_SetsZero)
@@ -52,8 +51,7 @@ TEST(FlagHelpersTest, ApplyingOrFlags_SetsZero)
 
     ApplyOrFlags(registers, 0x00_b, 0x88_b);
 
-    ASSERT_THAT(registers.flags,
-                ::testing::Eq(CpuFlags::Zero.AsByte()));
+    ASSERT_THAT(registers.flags, ::testing::Eq(CpuFlags::Zero.AsByte()));
 }
 
 TEST(FlagHelpersTest, ApplyingXorFlags_SetsZeroAndClearsOtherFlags)
@@ -63,8 +61,7 @@ TEST(FlagHelpersTest, ApplyingXorFlags_SetsZeroAndClearsOtherFlags)
 
     ApplyXorFlags(registers, 0x00_b, 0x88_b);
 
-    ASSERT_THAT(registers.flags,
-                ::testing::Eq(CpuFlags::Zero.AsByte()));
+    ASSERT_THAT(registers.flags, ::testing::Eq(CpuFlags::Zero.AsByte()));
 }
 
 } // namespace EmulatorLib::Test

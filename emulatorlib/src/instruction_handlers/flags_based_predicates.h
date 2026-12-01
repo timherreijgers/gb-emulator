@@ -29,7 +29,7 @@ constexpr auto Carry = [](const CpuRegisters& cpuRegisters) -> bool {
 };
 
 template <typename T>
-concept CpuRegisterPredicate = std::invocable<T, const CpuRegisters&> &&
-                               std::same_as<std::invoke_result_t<T, const CpuRegisters&>, bool>;
+concept CpuRegisterPredicate
+    = std::invocable<T, const CpuRegisters&> && std::same_as<std::invoke_result_t<T, const CpuRegisters&>, bool>;
 
 } // namespace EmulatorLib

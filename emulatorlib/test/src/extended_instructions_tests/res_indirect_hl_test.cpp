@@ -97,19 +97,17 @@ TEST_P(ResIndirectHLTest, ExecutingOpcode_DoesNotSetFlags)
     ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq(0x00_b));
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    ResIndirectHLTest, ResIndirectHLTest,
-    ::testing::Values(
-        ResIndirectHLInstruction{0x86_b, UtilityLib::BitMask<0>},
-        ResIndirectHLInstruction{0x8E_b, UtilityLib::BitMask<1>},
-        ResIndirectHLInstruction{0x96_b, UtilityLib::BitMask<2>},
-        ResIndirectHLInstruction{0x9E_b, UtilityLib::BitMask<3>},
-        ResIndirectHLInstruction{0xA6_b, UtilityLib::BitMask<4>},
-        ResIndirectHLInstruction{0xAE_b, UtilityLib::BitMask<5>},
-        ResIndirectHLInstruction{0xB6_b, UtilityLib::BitMask<6>},
-        ResIndirectHLInstruction{0xBE_b, UtilityLib::BitMask<7>}),
-    [](const testing::TestParamInfo<ResIndirectHLTest::ParamType>& info) {
-        return std::string{ExtendedOpCodeToInstructionName(info.param.instruction)};
-    });
+INSTANTIATE_TEST_SUITE_P(ResIndirectHLTest, ResIndirectHLTest,
+                         ::testing::Values(ResIndirectHLInstruction{0x86_b, UtilityLib::BitMask<0>},
+                                           ResIndirectHLInstruction{0x8E_b, UtilityLib::BitMask<1>},
+                                           ResIndirectHLInstruction{0x96_b, UtilityLib::BitMask<2>},
+                                           ResIndirectHLInstruction{0x9E_b, UtilityLib::BitMask<3>},
+                                           ResIndirectHLInstruction{0xA6_b, UtilityLib::BitMask<4>},
+                                           ResIndirectHLInstruction{0xAE_b, UtilityLib::BitMask<5>},
+                                           ResIndirectHLInstruction{0xB6_b, UtilityLib::BitMask<6>},
+                                           ResIndirectHLInstruction{0xBE_b, UtilityLib::BitMask<7>}),
+                         [](const testing::TestParamInfo<ResIndirectHLTest::ParamType>& info) {
+                             return std::string{ExtendedOpCodeToInstructionName(info.param.instruction)};
+                         });
 
 } // namespace EmulatorLib::Test

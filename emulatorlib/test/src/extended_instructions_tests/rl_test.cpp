@@ -27,10 +27,7 @@ struct RlInstruction
 class RlTest : public InstructionTestBase, public ::testing::WithParamInterface<RlInstruction>
 {
 protected:
-    void SetUp() override
-    {
-        m_program.WriteProgram({0xCB_b, GetParam().instruction});
-    }
+    void SetUp() override { m_program.WriteProgram({0xCB_b, GetParam().instruction}); }
 };
 
 TEST_P(RlTest, ExecutingOpcode)
@@ -87,18 +84,16 @@ TEST_P(RlTest, ExecutingOpcode_ClearsFlags)
 }
 
 
-INSTANTIATE_TEST_SUITE_P(
-    RlTest, RlTest,
-    ::testing::Values(
-        RlInstruction{0x10_b, FunctionWrapper8Bit<RegisterB>()},
-        RlInstruction{0x11_b, FunctionWrapper8Bit<RegisterC>()},
-        RlInstruction{0x12_b, FunctionWrapper8Bit<RegisterD>()},
-        RlInstruction{0x13_b, FunctionWrapper8Bit<RegisterE>()},
-        RlInstruction{0x14_b, FunctionWrapper8Bit<RegisterH>()},
-        RlInstruction{0x15_b, FunctionWrapper8Bit<RegisterL>()},
-        RlInstruction{0x17_b, FunctionWrapper8Bit<RegisterA>()}),
-    [](const testing::TestParamInfo<RlTest::ParamType>& info) {
-        return std::string{ExtendedOpCodeToInstructionName(info.param.instruction)};
-    });
+INSTANTIATE_TEST_SUITE_P(RlTest, RlTest,
+                         ::testing::Values(RlInstruction{0x10_b, FunctionWrapper8Bit<RegisterB>()},
+                                           RlInstruction{0x11_b, FunctionWrapper8Bit<RegisterC>()},
+                                           RlInstruction{0x12_b, FunctionWrapper8Bit<RegisterD>()},
+                                           RlInstruction{0x13_b, FunctionWrapper8Bit<RegisterE>()},
+                                           RlInstruction{0x14_b, FunctionWrapper8Bit<RegisterH>()},
+                                           RlInstruction{0x15_b, FunctionWrapper8Bit<RegisterL>()},
+                                           RlInstruction{0x17_b, FunctionWrapper8Bit<RegisterA>()}),
+                         [](const testing::TestParamInfo<RlTest::ParamType>& info) {
+                             return std::string{ExtendedOpCodeToInstructionName(info.param.instruction)};
+                         });
 
 } // namespace EmulatorLib::Test

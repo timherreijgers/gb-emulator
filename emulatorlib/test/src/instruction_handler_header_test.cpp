@@ -10,8 +10,6 @@
 namespace EmulatorLib::Test
 {
 
-TEST(InstructionHandlerHeaderTest, IncRHeaderIsSelfContained)
-{
-}
+TEST(InstructionHandlerHeaderTest, IncRHeaderIsSelfContained) {}
 
 } // namespace EmulatorLib::Test

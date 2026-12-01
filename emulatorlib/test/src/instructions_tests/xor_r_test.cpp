@@ -84,13 +84,12 @@ TEST_P(XorRTest, ExecutingOpCode_SetsZeroFlagAndClearsOtherFlags)
 }
 
 INSTANTIATE_TEST_SUITE_P(XorRTest, XorRTest,
-                         ::testing::Values(
-                             InstructionPair{0xA8_b, FunctionWrapper8Bit<RegisterB>()},
-                             InstructionPair{0xA9_b, FunctionWrapper8Bit<RegisterC>()},
-                             InstructionPair{0xAA_b, FunctionWrapper8Bit<RegisterD>()},
-                             InstructionPair{0xAB_b, FunctionWrapper8Bit<RegisterE>()},
-                             InstructionPair{0xAC_b, FunctionWrapper8Bit<RegisterH>()},
-                             InstructionPair{0xAD_b, FunctionWrapper8Bit<RegisterL>()}),
+                         ::testing::Values(InstructionPair{0xA8_b, FunctionWrapper8Bit<RegisterB>()},
+                                           InstructionPair{0xA9_b, FunctionWrapper8Bit<RegisterC>()},
+                                           InstructionPair{0xAA_b, FunctionWrapper8Bit<RegisterD>()},
+                                           InstructionPair{0xAB_b, FunctionWrapper8Bit<RegisterE>()},
+                                           InstructionPair{0xAC_b, FunctionWrapper8Bit<RegisterH>()},
+                                           InstructionPair{0xAD_b, FunctionWrapper8Bit<RegisterL>()}),
                          [](const testing::TestParamInfo<XorRTest::ParamType>& info) {
                              return std::string{OpCodeToInstructionName(info.param.instruction)};
                          });

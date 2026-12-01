@@ -19,19 +19,13 @@ AddressBus::AddressBus(std::vector<std::reference_wrapper<AddressBusAddressable>
 
 void AddressBus::WriteToAddress(uint16_t address, std::byte data) noexcept
 {
-    for (auto& device : m_devices)
-    {
-        device.get().WriteToAddress(address, data);
-    }
+    for (auto& device : m_devices) { device.get().WriteToAddress(address, data); }
 }
 
 auto AddressBus::ReadFromAddress(uint16_t address) const noexcept -> std::byte
 {
     std::byte data = 0x00_b;
-    for (auto& device : m_devices)
-    {
-        data |= device.get().ReadFromAddress(address);
-    }
+    for (auto& device : m_devices) { data |= device.get().ReadFromAddress(address); }
     return data;
 }
 

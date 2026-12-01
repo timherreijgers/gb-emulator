@@ -57,7 +57,8 @@ TEST_F(CplTest, ExecuteOpCode_ClearsCorrectFlags_LeavesCarryAndZeroSet)
     m_cpu.Step();
     ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq(initialFlags));
     m_cpu.Step();
-    ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq((CpuFlags::Subtract | CpuFlags::HalfCarry | CpuFlags::Carry | CpuFlags::Zero).AsByte()));
+    ASSERT_THAT(m_cpu.Registers().flags,
+                ::testing::Eq((CpuFlags::Subtract | CpuFlags::HalfCarry | CpuFlags::Carry | CpuFlags::Zero).AsByte()));
 }
 
 } // namespace EmulatorLib::Test

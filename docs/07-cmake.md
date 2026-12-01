@@ -31,6 +31,19 @@ All project targets receive these compiler options:
 Warnings are treated as errors. The additional options check overrides, shadowing, enum switch handling, and
 implicit conversions. The trailing `-Wno-switch-default` disables the earlier `-Wswitch-default` option.
 
+## Formatting
+
+Use the repository [`.clang-format`](../.clang-format), summarized in [Coding style](01-coding-style.md#layout).
+Format only the files being changed; paths below are examples, not a request to reformat the whole repository:
+
+```bash
+clang-format --style=file -i emulatorlib/src/cpu.cpp
+clang-format --style=file --dry-run --Werror emulatorlib/src/cpu.cpp
+```
+
+The first command rewrites a file; the second checks its formatting. These are separate from compiler warnings
+and CMake header verification.
+
 ## Build and Test
 
 The platform-appropriate bootstrap script has already been executed for this checkout. Do not run it again unless explicitly instructed. When execution is required, run it from the repository root; it runs `conan install` and generates the `conan-debug` preset:

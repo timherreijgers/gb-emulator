@@ -60,15 +60,10 @@ TEST_P(RstTest, ExecuteOpCodeCorrectly)
 }
 
 INSTANTIATE_TEST_SUITE_P(ResetTest, RstTest,
-                         ::testing::Values(
-                             InstructionPair{0xC7_b, 0x00},
-                             InstructionPair{0xCF_b, 0x08},
-                             InstructionPair{0xD7_b, 0x10},
-                             InstructionPair{0xDF_b, 0x18},
-                             InstructionPair{0xE7_b, 0x20},
-                             InstructionPair{0xEF_b, 0x28},
-                             InstructionPair{0xF7_b, 0x30},
-                             InstructionPair{0xFF_b, 0x38}),
+                         ::testing::Values(InstructionPair{0xC7_b, 0x00}, InstructionPair{0xCF_b, 0x08},
+                                           InstructionPair{0xD7_b, 0x10}, InstructionPair{0xDF_b, 0x18},
+                                           InstructionPair{0xE7_b, 0x20}, InstructionPair{0xEF_b, 0x28},
+                                           InstructionPair{0xF7_b, 0x30}, InstructionPair{0xFF_b, 0x38}),
                          [](const testing::TestParamInfo<RstTest::ParamType>& info) {
                              return std::string{OpCodeToInstructionName(info.param.instruction)};
                          });

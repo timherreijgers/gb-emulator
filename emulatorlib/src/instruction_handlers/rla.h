@@ -18,7 +18,8 @@ inline auto ExecuteRla(const AddressBus& /*addressBus*/, CpuRegisters& cpuRegist
     const auto newValue = static_cast<uint16_t>(cpuRegisters.accumulator.value) << 1;
     const auto newFlagsValue = newValue & 0x100 ? CpuFlags::Carry.AsByte() : 0x00_b;
 
-    cpuRegisters.accumulator = static_cast<std::byte>(newValue) | ((cpuRegisters.flags & CpuFlags::Carry.AsByte()) > 0x00_b ? 0x01_b : 0x00_b);
+    cpuRegisters.accumulator = static_cast<std::byte>(newValue)
+                               | ((cpuRegisters.flags & CpuFlags::Carry.AsByte()) > 0x00_b ? 0x01_b : 0x00_b);
     cpuRegisters.flags = newFlagsValue;
 
     co_return;

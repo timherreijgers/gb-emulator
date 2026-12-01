@@ -23,7 +23,8 @@ inline auto ExecuteRrcIndirectHL(AddressBus& addressBus, CpuRegisters& cpuRegist
 
     const auto newBit7 = static_cast<bool>(cpuRegisters.zRegister & 0x01_b) ? 0x80_b : 0x00_b;
     cpuRegisters.zRegister = (cpuRegisters.zRegister >> 1) | newBit7;
-    cpuRegisters.flags = (static_cast<bool>(newBit7) ? CpuFlags::Carry.AsByte() : 0x00_b) | (cpuRegisters.zRegister == 0x00_b ? CpuFlags::Zero.AsByte() : 0x00_b);
+    cpuRegisters.flags = (static_cast<bool>(newBit7) ? CpuFlags::Carry.AsByte() : 0x00_b)
+                         | (cpuRegisters.zRegister == 0x00_b ? CpuFlags::Zero.AsByte() : 0x00_b);
 
     addressBus.WriteToAddress(cpuRegisters.hlRegister, cpuRegisters.zRegister);
     co_yield std::monostate{};

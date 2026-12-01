@@ -79,8 +79,7 @@ TEST_P(AddHlRRTest, ExecutingOpcode_Overflow_SetsCarryAndHalfCarry)
     m_cpu.Step();
 
     ASSERT_THAT(m_cpu.Registers().hlRegister, ::testing::Eq(0xFFFE));
-    ASSERT_THAT(m_cpu.Registers().flags,
-                ::testing::Eq(CpuFlags::HalfCarry.AsByte() | CpuFlags::Carry.AsByte()));
+    ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq(CpuFlags::HalfCarry.AsByte() | CpuFlags::Carry.AsByte()));
 }
 
 TEST_P(AddHlRRTest, ExecutingOpcode_NoCarry_CarryFlagIsCleared)
@@ -204,18 +203,14 @@ TEST_P(AddHlRRTest, ExecutingOpcode_AddsSelectedSourceRegister)
     m_cpu.Step();
 
     ASSERT_THAT(m_cpu.Registers().hlRegister, ::testing::Eq(0x1000 + source));
-    if (instruction != 0x29_b)
-    {
-        ASSERT_THAT(sourceRegister(m_cpu.Registers()), ::testing::Eq(source));
-    }
+    if (instruction != 0x29_b) { ASSERT_THAT(sourceRegister(m_cpu.Registers()), ::testing::Eq(source)); }
 }
 
 INSTANTIATE_TEST_SUITE_P(AddHlRRTest, AddHlRRTest,
-                         ::testing::Values(
-                             InstructionPair{0x09_b, FunctionWrapper16Bit<RegisterBC>()},
-                             InstructionPair{0x19_b, FunctionWrapper16Bit<RegisterDE>()},
-                             InstructionPair{0x29_b, FunctionWrapper16Bit<RegisterHL>()},
-                             InstructionPair{0x39_b, FunctionWrapper16Bit<RegisterSP>()}),
+                         ::testing::Values(InstructionPair{0x09_b, FunctionWrapper16Bit<RegisterBC>()},
+                                           InstructionPair{0x19_b, FunctionWrapper16Bit<RegisterDE>()},
+                                           InstructionPair{0x29_b, FunctionWrapper16Bit<RegisterHL>()},
+                                           InstructionPair{0x39_b, FunctionWrapper16Bit<RegisterSP>()}),
                          [](const testing::TestParamInfo<AddHlRRTest::ParamType>& info) {
                              return std::string{OpCodeToInstructionName(info.param.instruction)};
                          });

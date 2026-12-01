@@ -15,12 +15,14 @@
 namespace EmulatorLib
 {
 
-constexpr auto ExecuteAdcAFromIndirectHL = [](const AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+constexpr auto ExecuteAdcAFromIndirectHL
+    = [](const AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
     cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.hlRegister);
     co_yield std::monostate{};
 
     const auto carryIn = CarryIn(cpuRegisters);
-    const auto [result, carry] = UtilityLib::AddWithCarryIn(cpuRegisters.accumulator.value, cpuRegisters.zRegister.value, carryIn);
+    const auto [result, carry]
+        = UtilityLib::AddWithCarryIn(cpuRegisters.accumulator.value, cpuRegisters.zRegister.value, carryIn);
     cpuRegisters.accumulator = result;
 
     ApplyAdditionFlags(cpuRegisters, result, carry);

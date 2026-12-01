@@ -167,13 +167,12 @@ TEST_P(SubRTest, ExecutingOpCode_SetsHalfCarryAndCarry)
 }
 
 INSTANTIATE_TEST_SUITE_P(SubRTest, SubRTest,
-                         ::testing::Values(
-                             InstructionPair{0x90_b, FunctionWrapper8Bit<RegisterB>()},
-                             InstructionPair{0x91_b, FunctionWrapper8Bit<RegisterC>()},
-                             InstructionPair{0x92_b, FunctionWrapper8Bit<RegisterD>()},
-                             InstructionPair{0x93_b, FunctionWrapper8Bit<RegisterE>()},
-                             InstructionPair{0x94_b, FunctionWrapper8Bit<RegisterH>()},
-                             InstructionPair{0x95_b, FunctionWrapper8Bit<RegisterL>()}),
+                         ::testing::Values(InstructionPair{0x90_b, FunctionWrapper8Bit<RegisterB>()},
+                                           InstructionPair{0x91_b, FunctionWrapper8Bit<RegisterC>()},
+                                           InstructionPair{0x92_b, FunctionWrapper8Bit<RegisterD>()},
+                                           InstructionPair{0x93_b, FunctionWrapper8Bit<RegisterE>()},
+                                           InstructionPair{0x94_b, FunctionWrapper8Bit<RegisterH>()},
+                                           InstructionPair{0x95_b, FunctionWrapper8Bit<RegisterL>()}),
                          [](const testing::TestParamInfo<SubRTest::ParamType>& info) {
                              return std::string{OpCodeToInstructionName(info.param.instruction)};
                          });

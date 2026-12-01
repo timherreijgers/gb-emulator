@@ -17,11 +17,13 @@ namespace EmulatorLib
 {
 
 template <ReturnsRegister8Bit TargetRegister>
-constexpr auto ExecuteRlc = [](const AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+constexpr auto ExecuteRlc
+    = [](const AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
     auto& targetRegister = TargetRegister{}(cpuRegisters);
     const auto newBit0 = static_cast<bool>(targetRegister & 0x80_b) ? 0x01_b : 0x00_b;
     targetRegister = (targetRegister << 1) | newBit0;
-    cpuRegisters.flags = (targetRegister == 0x00_b ? CpuFlags::Zero.AsByte() : 0x00_b) | (static_cast<bool>(newBit0) ? CpuFlags::Carry.AsByte() : 0x00_b);
+    cpuRegisters.flags = (targetRegister == 0x00_b ? CpuFlags::Zero.AsByte() : 0x00_b)
+                         | (static_cast<bool>(newBit0) ? CpuFlags::Carry.AsByte() : 0x00_b);
 
     co_return;
 };

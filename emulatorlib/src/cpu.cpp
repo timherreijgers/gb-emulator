@@ -15,24 +15,6 @@
 namespace EmulatorLib
 {
 
-namespace
-{
-
-// [[nodiscard]] constexpr auto GetInterruptHandler(Interrupt interrupt) noexcept -> OpcodeHandler
-// {
-//     switch (interrupt)
-//     {
-//     case Interrupt::VBlank: return OpcodeHandler{"ISR_VBlank", VBlankInterruptHandler};
-//     case Interrupt::Lcd: return OpcodeHandler{"ISR_LCD", LcdInterruptHandler};
-//     case Interrupt::Timer: return OpcodeHandler{"ISR_TIMER", TimerInterruptHandler};
-//     case Interrupt::Serial: return OpcodeHandler{"ISR_Serial", SerialInterruptHandler};
-//     case Interrupt::Joypad: return OpcodeHandler{"ISR_Joypad", JoypadInterruptHandler};
-//     }
-//     return OpcodeHandler{"ISR_Uknown", UnimplementedOpcode};
-// }
-
-} // namespace
-
 Cpu::Cpu(AddressBus& bus, InterruptAcknowledgeable& interruptAcknowledgeable)
     : m_bus(bus)
     , m_interruptAcknowledgeable(interruptAcknowledgeable)
@@ -57,18 +39,12 @@ Cpu::Cpu(AddressBus& bus, InterruptAcknowledgeable& interruptAcknowledgeable)
 
 void Cpu::Step()
 {
-    if (m_handler.HasException())
-    {
-        std::rethrow_exception(m_handler.Exception());
-    }
+    if (m_handler.HasException()) { std::rethrow_exception(m_handler.Exception()); }
 
     const auto interruptEnableWasPending = m_registers.masterInterruptState == MasterInterruptState::PENDING;
     m_handler.m_handle.resume();
 
-    if (!m_handler.m_handle.done())
-    {
-        return;
-    }
+    if (!m_handler.m_handle.done()) { return; }
 
     if (interruptEnableWasPending && m_registers.masterInterruptState == MasterInterruptState::PENDING)
     {
@@ -81,26 +57,25 @@ void Cpu::Step()
 
     if (m_registers.instructionIsPrefixed)
     {
-        m_handler = m_extendedOpcodeHandlers[static_cast<uint8_t>(m_registers.instructionRegister.value)].handler(m_bus, m_registers);
+        m_handler = m_extendedOpcodeHandlers[static_cast<uint8_t>(m_registers.instructionRegister.value)].handler(
+            m_bus, m_registers);
         m_registers.instructionIsPrefixed = false;
         return;
     }
 
-    m_handler = m_opcodeHandlers[static_cast<uint8_t>(m_registers.instructionRegister.value)].handler(m_bus, m_registers);
+    m_handler
+        = m_opcodeHandlers[static_cast<uint8_t>(m_registers.instructionRegister.value)].handler(m_bus, m_registers);
 
     if (m_registers.masterInterruptState == MasterInterruptState::ENABLED)
     {
         const auto pending = m_interruptAcknowledgeable.HighestPriorityPending();
-        if (!pending)
-        {
-            return;
-        }
+        if (!pending) { return; }
 
-        const auto interruptHandler = [&](AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+        const auto interruptHandler
+            = [&](AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
             return InterruptHandler(m_interruptAcknowledgeable, addressBus, cpuRegisters);
         };
 
-        // const auto interruptHandler = GetInterruptHandler(*pending);
         m_handler = interruptHandler(m_bus, m_registers);
     }
 }

@@ -119,7 +119,7 @@ named flag values remain defined in `cpu_flags.cpp`.
 A template wrapper `Register<T>` that applies a mask to selected operations:
 - `value` — reference to backing storage
 - `mask` — bits retained by masked writes and conversions
-- `unmaskedBitsDefaultToOne` — when true, conversion to `T` synthesizes ones outside the mask
+- `unmaskedBitValue` — when `UnmaskedBitValue::ONE`, conversion to `T` synthesizes ones outside the mask
 - Assignment, `+=`, `-=`, `&=`, `|=`, and `^=` apply the mask; `+` and `-` perform arithmetic on the masked current value, then mask the result
 - Conversion to `T` returns `value & mask` by default; the optional read behavior is described in [Registers](09-registers.md)
 - `LowerByteAsRegister()` / `UpperByteAsRegister()` — expose byte sub-registers (only for `Register16Bit`)

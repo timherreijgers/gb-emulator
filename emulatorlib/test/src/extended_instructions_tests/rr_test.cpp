@@ -27,10 +27,7 @@ struct RrInstruction
 class RrTest : public InstructionTestBase, public ::testing::WithParamInterface<RrInstruction>
 {
 protected:
-    void SetUp() override
-    {
-        m_program.WriteProgram({0xCB_b, GetParam().instruction});
-    }
+    void SetUp() override { m_program.WriteProgram({0xCB_b, GetParam().instruction}); }
 };
 
 TEST_P(RrTest, ExecutingOpcode)
@@ -86,18 +83,16 @@ TEST_P(RrTest, ExecutingOpcode_ClearsFlags)
     ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq((CpuFlags::Carry | CpuFlags::Zero).AsByte()));
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    RrTest, RrTest,
-    ::testing::Values(
-        RrInstruction{0x18_b, FunctionWrapper8Bit<RegisterB>()},
-        RrInstruction{0x19_b, FunctionWrapper8Bit<RegisterC>()},
-        RrInstruction{0x1A_b, FunctionWrapper8Bit<RegisterD>()},
-        RrInstruction{0x1B_b, FunctionWrapper8Bit<RegisterE>()},
-        RrInstruction{0x1C_b, FunctionWrapper8Bit<RegisterH>()},
-        RrInstruction{0x1D_b, FunctionWrapper8Bit<RegisterL>()},
-        RrInstruction{0x1F_b, FunctionWrapper8Bit<RegisterA>()}),
-    [](const testing::TestParamInfo<RrTest::ParamType>& info) {
-        return std::string{ExtendedOpCodeToInstructionName(info.param.instruction)};
-    });
+INSTANTIATE_TEST_SUITE_P(RrTest, RrTest,
+                         ::testing::Values(RrInstruction{0x18_b, FunctionWrapper8Bit<RegisterB>()},
+                                           RrInstruction{0x19_b, FunctionWrapper8Bit<RegisterC>()},
+                                           RrInstruction{0x1A_b, FunctionWrapper8Bit<RegisterD>()},
+                                           RrInstruction{0x1B_b, FunctionWrapper8Bit<RegisterE>()},
+                                           RrInstruction{0x1C_b, FunctionWrapper8Bit<RegisterH>()},
+                                           RrInstruction{0x1D_b, FunctionWrapper8Bit<RegisterL>()},
+                                           RrInstruction{0x1F_b, FunctionWrapper8Bit<RegisterA>()}),
+                         [](const testing::TestParamInfo<RrTest::ParamType>& info) {
+                             return std::string{ExtendedOpCodeToInstructionName(info.param.instruction)};
+                         });
 
 } // namespace EmulatorLib::Test

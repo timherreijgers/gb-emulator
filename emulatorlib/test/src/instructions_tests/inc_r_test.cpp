@@ -143,14 +143,13 @@ TEST_P(IncRTest, ExecutingOpCode_CarryFlagRemainsUnchangedWhenOne)
 }
 
 INSTANTIATE_TEST_SUITE_P(IncRTest, IncRTest,
-                         ::testing::Values(
-                             InstructionPair{0x04_b, FunctionWrapper8Bit<RegisterB>()},
-                             InstructionPair{0x0C_b, FunctionWrapper8Bit<RegisterC>()},
-                             InstructionPair{0x14_b, FunctionWrapper8Bit<RegisterD>()},
-                             InstructionPair{0x1C_b, FunctionWrapper8Bit<RegisterE>()},
-                             InstructionPair{0x24_b, FunctionWrapper8Bit<RegisterH>()},
-                             InstructionPair{0x2C_b, FunctionWrapper8Bit<RegisterL>()},
-                             InstructionPair{0x3C_b, FunctionWrapper8Bit<RegisterA>()}),
+                         ::testing::Values(InstructionPair{0x04_b, FunctionWrapper8Bit<RegisterB>()},
+                                           InstructionPair{0x0C_b, FunctionWrapper8Bit<RegisterC>()},
+                                           InstructionPair{0x14_b, FunctionWrapper8Bit<RegisterD>()},
+                                           InstructionPair{0x1C_b, FunctionWrapper8Bit<RegisterE>()},
+                                           InstructionPair{0x24_b, FunctionWrapper8Bit<RegisterH>()},
+                                           InstructionPair{0x2C_b, FunctionWrapper8Bit<RegisterL>()},
+                                           InstructionPair{0x3C_b, FunctionWrapper8Bit<RegisterA>()}),
                          [](const testing::TestParamInfo<IncRTest::ParamType>& info) {
                              return std::string{OpCodeToInstructionName(info.param.instruction)};
                          });

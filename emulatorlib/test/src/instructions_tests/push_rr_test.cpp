@@ -70,11 +70,10 @@ TEST_P(PushRRTest, ExecuteOpCodeCorrectly)
 }
 
 INSTANTIATE_TEST_SUITE_P(PushRRTest, PushRRTest,
-                         ::testing::Values(
-                             InstructionPair{0xC5_b, FunctionWrapper16Bit<RegisterBC>()},
-                             InstructionPair{0xD5_b, FunctionWrapper16Bit<RegisterDE>()},
-                             InstructionPair{0xE5_b, FunctionWrapper16Bit<RegisterHL>()},
-                             InstructionPair{0xF5_b, FunctionWrapper16Bit<RegisterAF>(), 0xFFF0}),
+                         ::testing::Values(InstructionPair{0xC5_b, FunctionWrapper16Bit<RegisterBC>()},
+                                           InstructionPair{0xD5_b, FunctionWrapper16Bit<RegisterDE>()},
+                                           InstructionPair{0xE5_b, FunctionWrapper16Bit<RegisterHL>()},
+                                           InstructionPair{0xF5_b, FunctionWrapper16Bit<RegisterAF>(), 0xFFF0}),
                          [](const testing::TestParamInfo<PushRRTest::ParamType>& info) {
                              return std::string{OpCodeToInstructionName(info.param.instruction)};
                          });

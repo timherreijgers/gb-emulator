@@ -19,13 +19,16 @@ namespace EmulatorLib
 
 template <ReturnsRegister8Bit SourceRegister, uint8_t Bit>
     requires UtilityLib::ValidBitMask<Bit>
-constexpr auto ExecuteBit = [](const AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
-    cpuRegisters.flags &= ~(CpuFlags::Zero | CpuFlags::Subtract).AsByte();
-    cpuRegisters.flags |= (CpuFlags::HalfCarry).AsByte();
-    cpuRegisters.flags |= static_cast<bool>(SourceRegister{}(cpuRegisters)&UtilityLib::BitMask<Bit>) ? 0x00_b : CpuFlags::Zero.AsByte();
+constexpr auto ExecuteBit
+    = [](const AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+          cpuRegisters.flags &= ~(CpuFlags::Zero | CpuFlags::Subtract).AsByte();
+          cpuRegisters.flags |= (CpuFlags::HalfCarry).AsByte();
+          cpuRegisters.flags |= static_cast<bool>(SourceRegister{}(cpuRegisters)&UtilityLib::BitMask<Bit>) ?
+                                    0x00_b :
+                                    CpuFlags::Zero.AsByte();
 
-    co_return;
-};
+          co_return;
+      };
 
 constexpr auto ExecuteBit0A = ExecuteBit<RegisterA, 0>;
 constexpr auto ExecuteBit0B = ExecuteBit<RegisterB, 0>;

@@ -28,8 +28,8 @@ constexpr auto ExecutePushRr = [](AddressBus& addressBus, CpuRegisters& cpuRegis
     addressBus.WriteToAddress(cpuRegisters.stackPointer, static_cast<std::byte>(registerSource.value & 0xFF));
     co_yield std::monostate{};
 
-    // We need this co_return here to make sure the execution of the opcode takes 4 M-cycles. We cannot read the next instruction at the same
-    // time we write something on the data bus
+    // We need this co_return here to make sure the execution of the opcode takes 4 M-cycles. We cannot read the next
+    // instruction at the same time we write something on the data bus
     co_return;
 };
 

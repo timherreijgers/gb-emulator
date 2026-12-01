@@ -61,8 +61,7 @@ TEST_F(AddSpE8Test, ExecutingOpcode_AddsPositiveOffsetAcrossSixteenBitWraparound
     m_cpu.Step();
 
     ASSERT_THAT(m_cpu.Registers().stackPointer, ::testing::Eq(0x0000));
-    ASSERT_THAT(m_cpu.Registers().flags,
-                ::testing::Eq(CpuFlags::HalfCarry.AsByte() | CpuFlags::Carry.AsByte()));
+    ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq(CpuFlags::HalfCarry.AsByte() | CpuFlags::Carry.AsByte()));
 }
 
 } // namespace EmulatorLib::Test

@@ -16,7 +16,8 @@ protected:
     void SetUp() override
     {
         m_program.WriteProgram({0x08_b, 0x33_b, 0x44_b, 0x00_b});
-        EXPECT_CALL(m_addressableMock, ReadFromAddress(::testing::Le(0x7FFF))).WillRepeatedly(::testing::Return(0x00_b));
+        EXPECT_CALL(m_addressableMock, ReadFromAddress(::testing::Le(0x7FFF)))
+            .WillRepeatedly(::testing::Return(0x00_b));
     }
 };
 
@@ -24,8 +25,9 @@ TEST_F(LoadA16SPTest, ExecutingCommand_WithValueToLoadAs0x1234_BehavesCorrectly)
 {
     constexpr auto opCode = 0x08_b;
 
-    // TODO: Registers getter should be const. If we validate that LoadN16SP works, we can use that to load data into the stack pointer.
-    // For this we first need to make sure that we have a better way of creating "programs" than setting up mocks
+    // TODO: Registers getter should be const. If we validate that LoadN16SP works, we can use that to load data into
+    // the stack pointer. For this we first need to make sure that we have a better way of creating "programs" than
+    // setting up mocks
     m_cpu.Registers().stackPointer = 0x1234;
 
     m_cpu.Step();

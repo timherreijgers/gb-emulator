@@ -184,13 +184,12 @@ TEST_P(SbcRTest, ExecutingOpCode_CarryInSetsHalfCarryAndCarry)
 }
 
 INSTANTIATE_TEST_SUITE_P(SbcRTest, SbcRTest,
-                         ::testing::Values(
-                             InstructionPair{0x98_b, FunctionWrapper8Bit<RegisterB>()},
-                             InstructionPair{0x99_b, FunctionWrapper8Bit<RegisterC>()},
-                             InstructionPair{0x9A_b, FunctionWrapper8Bit<RegisterD>()},
-                             InstructionPair{0x9B_b, FunctionWrapper8Bit<RegisterE>()},
-                             InstructionPair{0x9C_b, FunctionWrapper8Bit<RegisterH>()},
-                             InstructionPair{0x9D_b, FunctionWrapper8Bit<RegisterL>()}),
+                         ::testing::Values(InstructionPair{0x98_b, FunctionWrapper8Bit<RegisterB>()},
+                                           InstructionPair{0x99_b, FunctionWrapper8Bit<RegisterC>()},
+                                           InstructionPair{0x9A_b, FunctionWrapper8Bit<RegisterD>()},
+                                           InstructionPair{0x9B_b, FunctionWrapper8Bit<RegisterE>()},
+                                           InstructionPair{0x9C_b, FunctionWrapper8Bit<RegisterH>()},
+                                           InstructionPair{0x9D_b, FunctionWrapper8Bit<RegisterL>()}),
                          [](const testing::TestParamInfo<SbcRTest::ParamType>& info) {
                              return std::string{OpCodeToInstructionName(info.param.instruction)};
                          });

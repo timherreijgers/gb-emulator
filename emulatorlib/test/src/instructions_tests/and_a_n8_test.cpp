@@ -46,8 +46,7 @@ TEST_F(AndAN8Test, SetsZeroAndHalfCarryFlagsAndClearsOtherFlags)
     m_cpu.Step();
 
     ASSERT_THAT(m_cpu.Registers().accumulator, ::testing::Eq(0x00_b));
-    ASSERT_THAT(m_cpu.Registers().flags,
-                ::testing::Eq(CpuFlags::Zero.AsByte() | CpuFlags::HalfCarry.AsByte()));
+    ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq(CpuFlags::Zero.AsByte() | CpuFlags::HalfCarry.AsByte()));
 }
 
 } // namespace EmulatorLib::Test

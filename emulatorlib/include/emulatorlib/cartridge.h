@@ -59,13 +59,18 @@ enum class CartridgeType : std::uint8_t
 struct MismatchedRomSizeException : std::runtime_error
 {
     explicit MismatchedRomSizeException(size_t diskRomSize, size_t headerRomSize)
-        : std::runtime_error(std::format("ROM size in header ({}) does not match actual ROM size ({})", headerRomSize, diskRomSize)) {}
+        : std::runtime_error(
+              std::format("ROM size in header ({}) does not match actual ROM size ({})", headerRomSize, diskRomSize))
+    {
+    }
 };
 
 struct InvalidRomException : std::runtime_error
 {
     explicit InvalidRomException(const std::filesystem::path& romPath)
-        : std::runtime_error(std::format("ROM file {} is invalid", romPath.string())) {}
+        : std::runtime_error(std::format("ROM file {} is invalid", romPath.string()))
+    {
+    }
 };
 
 class Cartridge : public AddressBusAddressable

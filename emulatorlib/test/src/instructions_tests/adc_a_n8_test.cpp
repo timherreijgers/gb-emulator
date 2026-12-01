@@ -156,8 +156,7 @@ TEST_F(AdcNTest, ExecutingOpCode_CarryInPreservesHalfCarryAndCarry)
     m_cpu.Step();
     m_cpu.Step();
     ASSERT_THAT(m_cpu.Registers().accumulator, ::testing::Eq(0xFF_b));
-    ASSERT_THAT(m_cpu.Registers().flags,
-                ::testing::Eq(CpuFlags::HalfCarry.AsByte() | CpuFlags::Carry.AsByte()));
+    ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq(CpuFlags::HalfCarry.AsByte() | CpuFlags::Carry.AsByte()));
 }
 
 TEST_F(AdcNTest, ExecutingOpCode_SetsCarryTo0)

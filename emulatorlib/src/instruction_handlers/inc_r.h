@@ -19,7 +19,8 @@ namespace EmulatorLib
 {
 
 template <ReturnsRegister8Bit TargetRegister>
-constexpr auto ExecuteIncR = [](const AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+constexpr auto ExecuteIncR
+    = [](const AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
     auto& targetRegister = TargetRegister{}(cpuRegisters);
     const auto [result, carry] = UtilityLib::AddWithCarry(targetRegister.value, 0x01_b);
     targetRegister = result;

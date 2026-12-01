@@ -181,8 +181,7 @@ TEST_P(AdcRTest, ExecutingOpCode_CarryInPreservesHalfCarryAndCarry)
     m_cpu.Step();
     m_cpu.Step();
     ASSERT_THAT(m_cpu.Registers().accumulator, ::testing::Eq(0xFF_b));
-    ASSERT_THAT(m_cpu.Registers().flags,
-                ::testing::Eq(CpuFlags::HalfCarry.AsByte() | CpuFlags::Carry.AsByte()));
+    ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq(CpuFlags::HalfCarry.AsByte() | CpuFlags::Carry.AsByte()));
 }
 
 TEST_P(AdcRTest, ExecutingOpCode_SetsCarryTo0)
@@ -214,13 +213,12 @@ TEST_P(AdcRTest, ExecutingOpCode_SetsCarryTo1)
 }
 
 INSTANTIATE_TEST_SUITE_P(AdcRTest, AdcRTest,
-                         ::testing::Values(
-                             InstructionPair{0x88_b, FunctionWrapper8Bit<RegisterB>()},
-                             InstructionPair{0x89_b, FunctionWrapper8Bit<RegisterC>()},
-                             InstructionPair{0x8A_b, FunctionWrapper8Bit<RegisterD>()},
-                             InstructionPair{0x8B_b, FunctionWrapper8Bit<RegisterE>()},
-                             InstructionPair{0x8C_b, FunctionWrapper8Bit<RegisterH>()},
-                             InstructionPair{0x8D_b, FunctionWrapper8Bit<RegisterL>()}),
+                         ::testing::Values(InstructionPair{0x88_b, FunctionWrapper8Bit<RegisterB>()},
+                                           InstructionPair{0x89_b, FunctionWrapper8Bit<RegisterC>()},
+                                           InstructionPair{0x8A_b, FunctionWrapper8Bit<RegisterD>()},
+                                           InstructionPair{0x8B_b, FunctionWrapper8Bit<RegisterE>()},
+                                           InstructionPair{0x8C_b, FunctionWrapper8Bit<RegisterH>()},
+                                           InstructionPair{0x8D_b, FunctionWrapper8Bit<RegisterL>()}),
                          [](const testing::TestParamInfo<AdcRTest::ParamType>& info) {
                              return std::string{OpCodeToInstructionName(info.param.instruction)};
                          });

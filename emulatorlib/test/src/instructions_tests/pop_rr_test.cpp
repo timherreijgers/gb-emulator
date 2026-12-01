@@ -69,11 +69,10 @@ TEST_P(PopRRTest, ExecuteOpCodeCorrectly)
 }
 
 INSTANTIATE_TEST_SUITE_P(PopRRTest, PopRRTest,
-                         ::testing::Values(
-                             InstructionPair{0xC1_b, FunctionWrapper16Bit<RegisterBC>()},
-                             InstructionPair{0xD1_b, FunctionWrapper16Bit<RegisterDE>()},
-                             InstructionPair{0xE1_b, FunctionWrapper16Bit<RegisterHL>()},
-                             InstructionPair{0xF1_b, FunctionWrapper16Bit<RegisterAF>(), 0xFFF0}),
+                         ::testing::Values(InstructionPair{0xC1_b, FunctionWrapper16Bit<RegisterBC>()},
+                                           InstructionPair{0xD1_b, FunctionWrapper16Bit<RegisterDE>()},
+                                           InstructionPair{0xE1_b, FunctionWrapper16Bit<RegisterHL>()},
+                                           InstructionPair{0xF1_b, FunctionWrapper16Bit<RegisterAF>(), 0xFFF0}),
                          [](const testing::TestParamInfo<PopRRTest::ParamType>& info) {
                              return std::string{OpCodeToInstructionName(info.param.instruction)};
                          });
