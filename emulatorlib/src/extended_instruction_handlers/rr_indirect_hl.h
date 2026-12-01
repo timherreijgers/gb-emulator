@@ -24,7 +24,8 @@ inline auto ExecuteRrIndirectHL(AddressBus& addressBus, CpuRegisters& cpuRegiste
     const auto carryIn = static_cast<bool>(cpuRegisters.flags & CpuFlags::Carry.AsByte()) ? 0x80_b : 0x00_b;
     const auto newCarry = static_cast<bool>(cpuRegisters.zRegister & 0x01_b);
     cpuRegisters.zRegister = (cpuRegisters.zRegister >> 1) | carryIn;
-    cpuRegisters.flags = (newCarry ? CpuFlags::Carry.AsByte() : 0x00_b) | (cpuRegisters.zRegister == 0x00_b ? CpuFlags::Zero.AsByte() : 0x00_b);
+    cpuRegisters.flags = (newCarry ? CpuFlags::Carry.AsByte() : 0x00_b)
+                         | (cpuRegisters.zRegister == 0x00_b ? CpuFlags::Zero.AsByte() : 0x00_b);
     addressBus.WriteToAddress(cpuRegisters.hlRegister, cpuRegisters.zRegister);
     co_yield std::monostate{};
 

@@ -24,10 +24,7 @@ template <size_t N>
 [[nodiscard]] constexpr auto CreateRomOfSize() -> std::array<std::byte, N>
 {
     std::array<std::byte, N> data{0x00_b};
-    for (size_t i = 0; i < N; ++i)
-    {
-        data[i] = static_cast<std::byte>(i);
-    }
+    for (size_t i = 0; i < N; ++i) { data[i] = static_cast<std::byte>(i); }
     data[0x0148] = 0x00_b;
 
     return data;
@@ -41,8 +38,9 @@ class CartridgeTest : public ::testing::Test
 protected:
     void SetUp() override
     {
-        m_romPath = std::filesystem::temp_directory_path() / std::format("cartridge-test-{}.gb",
-                                                                         std::to_string(std::hash<std::thread::id>{}(std::this_thread::get_id())));
+        m_romPath = std::filesystem::temp_directory_path()
+                    / std::format("cartridge-test-{}.gb",
+                                  std::to_string(std::hash<std::thread::id>{}(std::this_thread::get_id())));
     }
 
     template <size_t N>
@@ -53,10 +51,7 @@ protected:
         romFile.close();
     }
 
-    void TearDown() override
-    {
-        std::filesystem::remove(m_romPath);
-    }
+    void TearDown() override { std::filesystem::remove(m_romPath); }
 
     std::filesystem::path m_romPath;
 };

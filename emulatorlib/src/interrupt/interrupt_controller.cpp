@@ -6,6 +6,9 @@
 #include "emulatorlib/interrupt/interrupt_controller.h"
 #include "utilitylib/integral_suffixes.h"
 
+#include <array>
+#include <ranges>
+
 namespace EmulatorLib
 {
 
@@ -14,34 +17,24 @@ namespace
 
 constexpr auto g_interruptRequestedRegisterAddress = 0xFF0F_u16;
 constexpr auto g_interruptEnableRegisterAddress = 0xFFFF_u16;
-
+constexpr std::array g_interruptsByPriority{
+    Interrupt::VBlank, Interrupt::Lcd, Interrupt::Timer, Interrupt::Serial, Interrupt::Joypad,
+};
 
 } // namespace
 
 void InterruptController::WriteToAddress(uint16_t address, std::byte data) noexcept
 {
-    if (address == g_interruptRequestedRegisterAddress)
-    {
-        m_interruptRequested = data;
-    }
+    if (address == g_interruptRequestedRegisterAddress) { m_interruptRequested = data; }
 
-    if (address == g_interruptEnableRegisterAddress)
-    {
-        m_interruptEnable = data;
-    }
+    if (address == g_interruptEnableRegisterAddress) { m_interruptEnable = data; }
 }
 
 auto InterruptController::ReadFromAddress(uint16_t address) const noexcept -> std::byte
 {
-    if (address == g_interruptRequestedRegisterAddress)
-    {
-        return m_interruptRequested;
-    }
+    if (address == g_interruptRequestedRegisterAddress) { return m_interruptRequested; }
 
-    if (address == g_interruptEnableRegisterAddress)
-    {
-        return m_interruptEnable;
-    }
+    if (address == g_interruptEnableRegisterAddress) { return m_interruptEnable; }
 
     return 0x00_b;
 }
@@ -58,39 +51,15 @@ void InterruptController::Acknowledge(Interrupt interrupt) noexcept
 
 auto InterruptController::HighestPriorityPending() const -> std::optional<Interrupt>
 {
-    const auto pendingInterrupts = (m_interruptEnable & m_interruptRequested);
+    const auto pendingInterrupts = m_interruptEnable & m_interruptRequested;
 
-    if (pendingInterrupts == 0x00_b)
-    {
-        return std::nullopt;
-    }
+    auto pendingInterrupt = g_interruptsByPriority
+                            | std::ranges::views::filter([pendingInterrupts](Interrupt interrupt) {
+                                  return (pendingInterrupts & std::byte{std::to_underlying(interrupt)}) != 0x00_b;
+                              })
+                            | std::views::take(1);
 
-    if ((pendingInterrupts & std::byte{std::to_underlying(Interrupt::VBlank)}) != 0x00_b)
-    {
-        return Interrupt::VBlank;
-    }
-
-    if ((pendingInterrupts & std::byte{std::to_underlying(Interrupt::Lcd)}) != 0x00_b)
-    {
-        return Interrupt::Lcd;
-    }
-
-    if ((pendingInterrupts & std::byte{std::to_underlying(Interrupt::Timer)}) != 0x00_b)
-    {
-        return Interrupt::Timer;
-    }
-
-    if ((pendingInterrupts & std::byte{std::to_underlying(Interrupt::Serial)}) != 0x00_b)
-    {
-        return Interrupt::Serial;
-    }
-
-    if ((pendingInterrupts & std::byte{std::to_underlying(Interrupt::Joypad)}) != 0x00_b)
-    {
-        return Interrupt::Joypad;
-    }
-
-    return std::nullopt;
+    return !pendingInterrupt.empty() ? std::optional(pendingInterrupt.front()) : std::nullopt;
 }
 
 } // namespace EmulatorLib

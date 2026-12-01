@@ -14,11 +14,13 @@
 namespace EmulatorLib
 {
 
-constexpr auto ExecuteOrAFromIndirectHL = [](const AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+constexpr auto ExecuteOrAFromIndirectHL
+    = [](const AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
     cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.hlRegister);
     co_yield std::monostate{};
 
-    const auto result = static_cast<std::byte>(static_cast<uint8_t>(cpuRegisters.accumulator.value) | static_cast<uint8_t>(cpuRegisters.zRegister.value));
+    const auto result = static_cast<std::byte>(static_cast<uint8_t>(cpuRegisters.accumulator.value)
+                                               | static_cast<uint8_t>(cpuRegisters.zRegister.value));
     cpuRegisters.accumulator = result;
 
     ApplyOrFlags(cpuRegisters, result, 0x00_b);

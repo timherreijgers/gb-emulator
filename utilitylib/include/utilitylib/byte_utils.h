@@ -48,10 +48,7 @@ constexpr auto operator+=(std::byte& lhs, std::integral auto rhs) -> std::byte&
 template <>
 struct std::formatter<std::byte>
 {
-    constexpr auto parse(std::format_parse_context& ctx) const noexcept
-    {
-        return ctx.begin();
-    }
+    constexpr auto parse(std::format_parse_context& ctx) const noexcept { return ctx.begin(); }
 
     auto format(const std::byte& obj, std::format_context& ctx) const noexcept
     {

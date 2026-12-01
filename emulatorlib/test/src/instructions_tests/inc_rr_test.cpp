@@ -55,11 +55,10 @@ TEST_P(IncRRTest, ExecutingOpCode)
 }
 
 INSTANTIATE_TEST_SUITE_P(IncRRTest, IncRRTest,
-                         ::testing::Values(
-                             InstructionPair{0x03_b, FunctionWrapper16Bit<RegisterBC>()},
-                             InstructionPair{0x13_b, FunctionWrapper16Bit<RegisterDE>()},
-                             InstructionPair{0x23_b, FunctionWrapper16Bit<RegisterHL>()},
-                             InstructionPair{0x33_b, FunctionWrapper16Bit<RegisterSP>()}),
+                         ::testing::Values(InstructionPair{0x03_b, FunctionWrapper16Bit<RegisterBC>()},
+                                           InstructionPair{0x13_b, FunctionWrapper16Bit<RegisterDE>()},
+                                           InstructionPair{0x23_b, FunctionWrapper16Bit<RegisterHL>()},
+                                           InstructionPair{0x33_b, FunctionWrapper16Bit<RegisterSP>()}),
                          [](const testing::TestParamInfo<IncRRTest::ParamType>& info) {
                              return std::string{OpCodeToInstructionName(info.param.instruction)};
                          });

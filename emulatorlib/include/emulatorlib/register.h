@@ -15,12 +15,18 @@
 namespace EmulatorLib
 {
 
+enum class UnmaskedBitValue : uint8_t
+{
+    ZERO = 0,
+    ONE = 1
+};
+
 template <typename T>
 struct Register
 {
     T& value;
     T mask = static_cast<T>(UtilityLib::numeric_limits<T>::max());
-    bool unmaskedBitsDefaultToOne = false;
+    UnmaskedBitValue unmaskedBitValue = UnmaskedBitValue::ZERO;
 
     constexpr auto operator=(std::remove_cvref_t<T> t) -> Register&
     {
@@ -31,7 +37,8 @@ struct Register
 
     constexpr operator T() const noexcept
     {
-        return static_cast<T>((value & mask) | (unmaskedBitsDefaultToOne ? static_cast<T>(~mask) : T{}));
+        return static_cast<T>((value & mask)
+                              | (unmaskedBitValue == UnmaskedBitValue::ONE ? static_cast<T>(~mask) : T{}));
     }
 
     [[nodiscard]] constexpr auto operator+(const T& other) const noexcept -> T
@@ -90,15 +97,9 @@ struct Register
         }
     }
 
-    constexpr auto operator++(int) noexcept -> T
-    {
-        return value++;
-    }
+    constexpr auto operator++(int) noexcept -> T { return value++; }
 
-    constexpr auto operator--(int) noexcept -> T
-    {
-        return value--;
-    }
+    constexpr auto operator--(int) noexcept -> T { return value--; }
 
     constexpr auto operator&=(T other) noexcept -> Register<T>&
     {
@@ -121,36 +122,25 @@ struct Register
         return *this;
     }
 
-    [[nodiscard]] constexpr auto operator<=>(const Register<T>& other) const noexcept
-    {
-        return value <=> other.value;
-    }
+    [[nodiscard]] constexpr auto operator<=>(const Register<T>& other) const noexcept { return value <=> other.value; }
 
-    [[nodiscard]] constexpr auto operator<=>(const T& other) const noexcept
-    {
-        return value <=> other;
-    }
+    [[nodiscard]] constexpr auto operator<=>(const T& other) const noexcept { return value <=> other; }
 
     [[nodiscard]]
-    constexpr auto LowerByteAsRegister() const noexcept
-        -> Register<std::byte>
+    constexpr auto LowerByteAsRegister() const noexcept -> Register<std::byte>
         requires std::same_as<T, std::uint16_t>
     {
         return Register<std::byte>{*reinterpret_cast<std::byte *>(&value), static_cast<std::byte>(mask)};
     }
 
     [[nodiscard]]
-    constexpr auto UpperByteAsRegister() const noexcept
-        -> Register<std::byte>
+    constexpr auto UpperByteAsRegister() const noexcept -> Register<std::byte>
         requires std::same_as<T, std::uint16_t>
     {
         return Register<std::byte>{*(reinterpret_cast<std::byte *>(&value) + 1), static_cast<std::byte>(mask >> 8)};
     }
 
-    friend void PrintTo(const Register& reg, std::ostream * os)
-    {
-        *os << std::format("Register{{{}}}", reg.value);
-    }
+    friend void PrintTo(const Register& reg, std::ostream * os) { *os << std::format("Register{{{}}}", reg.value); }
 };
 
 using Register16Bit = Register<uint16_t>;

@@ -13,11 +13,8 @@ namespace EmulatorLib::Test
 class LoadHLFromSPPlusETest : public InstructionTestBase
 {
 protected:
-    void ExecuteInstructionAndValidateSteps(const uint16_t initialHl,
-                                            const uint16_t initialSp,
-                                            std::byte signedOffset,
-                                            const uint16_t expectedHl,
-                                            std::byte expectedFlags)
+    void ExecuteInstructionAndValidateSteps(const uint16_t initialHl, const uint16_t initialSp, std::byte signedOffset,
+                                            const uint16_t expectedHl, std::byte expectedFlags)
     {
         EXPECT_CALL(m_addressableMock, WriteToAddress(::testing::_, ::testing::_)).Times(0);
 
@@ -105,12 +102,8 @@ TEST_F(LoadHLFromSPPlusETest, ExecutingOpCode_AdditionSetsHalfCarryAndCarryFlags
     m_cpu.Registers().stackPointer = stackPointer;
     m_cpu.Registers().hlRegister = initialHl;
 
-    ExecuteInstructionAndValidateSteps(
-        initialHl,
-        stackPointer,
-        offset,
-        0x1300,
-        (CpuFlags::HalfCarry | CpuFlags::Carry).AsByte());
+    ExecuteInstructionAndValidateSteps(initialHl, stackPointer, offset, 0x1300,
+                                       (CpuFlags::HalfCarry | CpuFlags::Carry).AsByte());
 }
 
 } // namespace EmulatorLib::Test

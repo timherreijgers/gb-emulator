@@ -49,7 +49,25 @@ Use `std::ranges::find_if`, `std::ranges::for_each`, `std::views::filter`, `std:
 
 ### Layout
 
-Use four spaces for indentation and place opening braces on the line following a declaration or control statement. Do not rely on an editor's default formatting; preserve these conventions until a project formatter is configured.
+The repository [`.clang-format`](../.clang-format) defines mechanical formatting. Use `clang-format --style=file`
+rather than an editor's default style. The rules below summarize that configuration; naming, ownership, and other
+semantic conventions in this document still apply independently.
+
+- Use four spaces, never tabs. Continuation and constructor-initializer indentation are also four spaces.
+- The column limit is 120; let the formatter choose wrapping rather than manually aligning long expressions.
+- Multiline class, struct, enum, namespace, function, control-statement, and `extern` blocks use next-line opening
+  braces. Union braces stay on the declaration line. Braces themselves are not indented.
+- Short blocks, case labels, and loops may stay on one line. Short `if` statements without `else` may also stay on
+  one line. Short functions defined inside classes and inline-context lambdas may be compacted by the formatter;
+  this is not a blanket rule for all free functions or lambdas.
+- Put `else` and `catch` on a new line. Do not indent namespace contents or `case` labels relative to their container.
+  Access labels align with the class declaration; members are indented four spaces.
+- Break before binary operators, including assignment, when wrapping; break after ternary operators. Constructor
+  initializer lists break before commas. Arguments and parameters may share a line when they fit.
+- Use middle pointer alignment (`Type * name`) and left reference alignment (`Type& name`). Put a space before
+  control-statement parentheses, but not function-call parentheses or inside parentheses, brackets, or angle brackets.
+- Keep at most two consecutive empty lines and no initial empty lines inside blocks. Comments are reflowed;
+  trailing comments use one preceding space and are not aligned into columns.
 
 ```cpp
 class Cartridge
@@ -58,10 +76,7 @@ public:
     explicit Cartridge(std::filesystem::path romPath);
 };
 
-if (romSize < minSize)
-{
-    throw InvalidRomException(romPath);
-}
+if (romSize < minSize) { throw InvalidRomException(romPath); }
 ```
 
 Prefer trailing return types for nontrivial function declarations and definitions:
@@ -136,20 +151,31 @@ ParseConfig("config.ini");  // compiler warning: ignored
 
 ## Include Order
 
-**Order: header corresponding to the source file → local project headers → third-party headers → standard library headers. Leave one blank line between each section.**
+Includes are sorted case-insensitively within the blocks handled by the formatter. Keep the corresponding
+source header in its own first block, with a blank line before other includes. Existing blank-separated groups
+can express local, third-party, and standard-library dependencies, but the configured categories do not enforce
+that four-way distinction:
+
+| Priority | Matching includes |
+|----------|-------------------|
+| 1 | Everything not matched below, normally quoted local project headers |
+| 3 | All angle-bracket includes, plus quoted `gtest/`, `gmock/`, `isl/`, `json/`, `boost/`, and `Qt/` headers |
+| 4 | Configured for simple angle-bracket names, but shadowed by the earlier priority-3 rule |
+
+Category regexes use the first match. In particular, standard-library headers such as `<array>` match priority 3,
+just like `<gtest/gtest.h>`; do not assume the formatter automatically separates these into different groups.
 
 ```cpp
-// File: emulatorlib/src/cpu.cpp
-#include "emulatorlib/cpu.h"          // corresponding header (1)
+#include "emulatorlib/cpu.h"
 
-#include "emulatorlib/cpu_registers.h"  // local project (2)
-#include "emulatorlib/cpu_flags.h"
 #include "emulatorlib/address_bus.h"
+#include "emulatorlib/cpu_flags.h"
+#include "emulatorlib/cpu_registers.h"
 
-#include <gtest/gtest.h>                // third-party (3)
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
-#include <array>                         // std library (4)
+#include <array>
 #include <coroutine>
 #include <functional>
 #include <vector>

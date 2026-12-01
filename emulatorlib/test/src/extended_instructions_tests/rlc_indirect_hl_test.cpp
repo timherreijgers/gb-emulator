@@ -55,7 +55,8 @@ TEST_F(RlcIndirectHLTest, ExecutingOpcode_RotatesMemoryBitSevenIntoBitZeroAndCar
 
     EXPECT_CALL(m_addressableMock, ReadFromAddress(address)).WillOnce(::testing::Return(0x80_b));
     m_cpu.Step();
-    ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq((CpuFlags::Zero | CpuFlags::Subtract | CpuFlags::HalfCarry).AsByte()));
+    ASSERT_THAT(m_cpu.Registers().flags,
+                ::testing::Eq((CpuFlags::Zero | CpuFlags::Subtract | CpuFlags::HalfCarry).AsByte()));
 
     EXPECT_CALL(m_addressableMock, WriteToAddress(address, 0x01_b)).Times(1);
     m_cpu.Step();

@@ -15,7 +15,8 @@ namespace EmulatorLib
 
 [[nodiscard]] auto GetInterruptAddress(std::optional<Interrupt> interrupt) noexcept -> uint16_t;
 
-inline auto InterruptHandler(InterruptAcknowledgeable& interruptController, AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler
+inline auto InterruptHandler(InterruptAcknowledgeable& interruptController, AddressBus& addressBus,
+                             CpuRegisters& cpuRegisters) noexcept -> InstructionHandler
 {
     cpuRegisters.programCounter--;
     co_yield std::monostate{};
@@ -23,7 +24,8 @@ inline auto InterruptHandler(InterruptAcknowledgeable& interruptController, Addr
     cpuRegisters.stackPointer--;
     co_yield std::monostate{};
 
-    addressBus.WriteToAddress(cpuRegisters.stackPointer, static_cast<std::byte>(cpuRegisters.programCounter.value >> 8));
+    addressBus.WriteToAddress(cpuRegisters.stackPointer,
+                              static_cast<std::byte>(cpuRegisters.programCounter.value >> 8));
     cpuRegisters.stackPointer--;
     co_yield std::monostate{};
 
@@ -32,10 +34,7 @@ inline auto InterruptHandler(InterruptAcknowledgeable& interruptController, Addr
     addressBus.WriteToAddress(cpuRegisters.stackPointer, static_cast<std::byte>(cpuRegisters.programCounter.value));
     cpuRegisters.programCounter = GetInterruptAddress(pending);
 
-    if (pending)
-    {
-        interruptController.Acknowledge(*pending);
-    }
+    if (pending) { interruptController.Acknowledge(*pending); }
     co_yield std::monostate{};
 
     co_return;

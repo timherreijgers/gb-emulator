@@ -111,22 +111,21 @@ TEST_P(BitIndirectHLTest, ExecutingOpcode_SetsAllFlagsToCorrectValue_FromAllOnes
     EXPECT_CALL(m_addressableMock, ReadFromAddress(0x1234)).WillOnce(::testing::Return(0x00_b));
     m_cpu.Step();
     m_cpu.Step();
-    ASSERT_THAT(m_cpu.Registers().flags.value, ::testing::Eq((CpuFlags::Zero | CpuFlags::HalfCarry | CpuFlags::Carry).AsByte()));
+    ASSERT_THAT(m_cpu.Registers().flags.value,
+                ::testing::Eq((CpuFlags::Zero | CpuFlags::HalfCarry | CpuFlags::Carry).AsByte()));
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    BitIndirectHLTest, BitIndirectHLTest,
-    ::testing::Values(
-        BitIndirectHLInstruction{0x46_b, UtilityLib::BitMask<0>},
-        BitIndirectHLInstruction{0x4E_b, UtilityLib::BitMask<1>},
-        BitIndirectHLInstruction{0x56_b, UtilityLib::BitMask<2>},
-        BitIndirectHLInstruction{0x5E_b, UtilityLib::BitMask<3>},
-        BitIndirectHLInstruction{0x66_b, UtilityLib::BitMask<4>},
-        BitIndirectHLInstruction{0x6E_b, UtilityLib::BitMask<5>},
-        BitIndirectHLInstruction{0x76_b, UtilityLib::BitMask<6>},
-        BitIndirectHLInstruction{0x7E_b, UtilityLib::BitMask<7>}),
-    [](const testing::TestParamInfo<BitIndirectHLTest::ParamType>& info) {
-        return std::string{ExtendedOpCodeToInstructionName(info.param.instruction)};
-    });
+INSTANTIATE_TEST_SUITE_P(BitIndirectHLTest, BitIndirectHLTest,
+                         ::testing::Values(BitIndirectHLInstruction{0x46_b, UtilityLib::BitMask<0>},
+                                           BitIndirectHLInstruction{0x4E_b, UtilityLib::BitMask<1>},
+                                           BitIndirectHLInstruction{0x56_b, UtilityLib::BitMask<2>},
+                                           BitIndirectHLInstruction{0x5E_b, UtilityLib::BitMask<3>},
+                                           BitIndirectHLInstruction{0x66_b, UtilityLib::BitMask<4>},
+                                           BitIndirectHLInstruction{0x6E_b, UtilityLib::BitMask<5>},
+                                           BitIndirectHLInstruction{0x76_b, UtilityLib::BitMask<6>},
+                                           BitIndirectHLInstruction{0x7E_b, UtilityLib::BitMask<7>}),
+                         [](const testing::TestParamInfo<BitIndirectHLTest::ParamType>& info) {
+                             return std::string{ExtendedOpCodeToInstructionName(info.param.instruction)};
+                         });
 
 } // namespace EmulatorLib::Test

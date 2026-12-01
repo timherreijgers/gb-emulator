@@ -23,10 +23,7 @@ constexpr auto ExecuteJump = [](AddressBus& addressBus, CpuRegisters& cpuRegiste
     cpuRegisters.wRegister = addressBus.ReadFromAddress(cpuRegisters.programCounter++);
     co_yield std::monostate{};
 
-    if (!Predicate{}(cpuRegisters))
-    {
-        co_return;
-    }
+    if (!Predicate{}(cpuRegisters)) { co_return; }
 
     cpuRegisters.programCounter = cpuRegisters.wzRegister.value;
     co_yield std::monostate{};
@@ -41,27 +38,23 @@ constexpr auto ExecuteJumpZA16 = ExecuteJump<decltype(Zero)>;
 constexpr auto ExecuteJumpCA16 = ExecuteJump<decltype(Carry)>;
 
 template <CpuRegisterPredicate Predicate>
-constexpr auto ExecuteJumpRelative = [](AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+constexpr auto ExecuteJumpRelative
+    = [](AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
     cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.programCounter++);
     co_yield std::monostate{};
 
-    if (!Predicate{}(cpuRegisters))
-    {
-        co_return;
-    }
+    if (!Predicate{}(cpuRegisters)) { co_return; }
 
     const auto zSign = static_cast<bool>(cpuRegisters.zRegister.value & UtilityLib::BitMask<7>);
-    const auto [result, carryPerBit] =
-        UtilityLib::AddWithCarry(cpuRegisters.zRegister.value,
-                                 static_cast<std::byte>(0xFF & cpuRegisters.programCounter.value));
+    const auto [result, carryPerBit]
+        = UtilityLib::AddWithCarry(cpuRegisters.zRegister.value,
+                                   static_cast<std::byte>(0xFF & cpuRegisters.programCounter.value));
     cpuRegisters.zRegister = result;
 
     const auto adj = [&] noexcept {
-        if ((carryPerBit & UtilityLib::BitMask<7>) > 0x00_b && !zSign)
-            return 0x01_b;
+        if ((carryPerBit & UtilityLib::BitMask<7>) > 0x00_b && !zSign) return 0x01_b;
 
-        if ((carryPerBit & UtilityLib::BitMask<7>) == 0x00_b && zSign)
-            return static_cast<std::byte>(-1);
+        if ((carryPerBit & UtilityLib::BitMask<7>) == 0x00_b && zSign) return static_cast<std::byte>(-1);
 
         return 0x00_b;
     }();

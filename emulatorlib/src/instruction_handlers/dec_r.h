@@ -18,7 +18,8 @@ namespace EmulatorLib
 {
 
 template <ReturnsRegister8Bit TargetRegister>
-constexpr auto ExecuteDecR = [](const AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+constexpr auto ExecuteDecR
+    = [](const AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
     auto& targetRegister = TargetRegister{}(cpuRegisters);
     const auto [result, borrow] = UtilityLib::SubWithBorrow(targetRegister.value, 0x01_b);
     targetRegister = result;

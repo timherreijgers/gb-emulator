@@ -30,17 +30,13 @@ struct InstructionHandler
 
     ~InstructionHandler()
     {
-        if (m_handle)
-            m_handle.destroy();
+        if (m_handle) m_handle.destroy();
     }
 
     InstructionHandler(InstructionHandler&) = delete;
     InstructionHandler operator=(InstructionHandler&) = delete;
 
-    InstructionHandler(InstructionHandler&& other) noexcept
-    {
-        std::swap(m_handle, other.m_handle);
-    }
+    InstructionHandler(InstructionHandler&& other) noexcept { std::swap(m_handle, other.m_handle); }
 
     InstructionHandler& operator=(InstructionHandler&& other) noexcept
     {
@@ -51,20 +47,11 @@ struct InstructionHandler
     using handle = std::coroutine_handle<promise_type>;
     handle m_handle;
 
-    explicit InstructionHandler(promise_type * promise)
-        : m_handle(handle::from_promise(*promise))
-    {
-    }
+    explicit InstructionHandler(promise_type * promise) : m_handle(handle::from_promise(*promise)) {}
 
-    [[nodiscard]] auto HasException() const noexcept -> bool
-    {
-        return m_handle && m_handle.promise().m_exception;
-    }
+    [[nodiscard]] auto HasException() const noexcept -> bool { return m_handle && m_handle.promise().m_exception; }
 
-    [[nodiscard]] auto Exception() const noexcept -> std::exception_ptr
-    {
-        return m_handle.promise().m_exception;
-    }
+    [[nodiscard]] auto Exception() const noexcept -> std::exception_ptr { return m_handle.promise().m_exception; }
 };
 
 } // namespace EmulatorLib

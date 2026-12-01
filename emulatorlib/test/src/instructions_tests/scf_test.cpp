@@ -48,10 +48,8 @@ TEST_P(ScfTest, ExecutingOpcode_LeavesZeroWhenSet)
 
 
 INSTANTIATE_TEST_SUITE_P(ScfTest, ScfTest,
-                         ::testing::Values(
-                             0x00_b,
-                             CpuFlags::Carry.AsByte(),
-                             (CpuFlags::HalfCarry | CpuFlags::Carry | CpuFlags::Subtract).AsByte(),
-                             (CpuFlags::HalfCarry | CpuFlags::Subtract).AsByte()));
+                         ::testing::Values(0x00_b, CpuFlags::Carry.AsByte(),
+                                           (CpuFlags::HalfCarry | CpuFlags::Carry | CpuFlags::Subtract).AsByte(),
+                                           (CpuFlags::HalfCarry | CpuFlags::Subtract).AsByte()));
 
 } // namespace EmulatorLib::Test

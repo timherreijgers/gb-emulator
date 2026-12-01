@@ -59,13 +59,13 @@ TEST_P(DaaTestWithoutSubtractFlag, ExecuteOpCode)
 
 INSTANTIATE_TEST_SUITE_P(
     DaaTest, DaaTestWithoutSubtractFlag,
-    ::testing::Values(
-        DaaTestParam{0x00_b, 0x00_b, CpuFlags::Zero.AsByte(), 0x00_b},
-        DaaTestParam{0x00_b, 0x0A_b, 0x00_b, 0x10_b},
-        DaaTestParam{CpuFlags::HalfCarry.AsByte(), 0x00_b, 0x00_b, 0x06_b},
-        DaaTestParam{CpuFlags::Carry.AsByte(), 0x00_b, CpuFlags::Carry.AsByte(), 0x60_b},
-        DaaTestParam{(CpuFlags::HalfCarry | CpuFlags::Carry).AsByte(), 0x00_b, CpuFlags::Carry.AsByte(), 0x66_b},
-        DaaTestParam{0x00_b, 0x9A_b, (CpuFlags::Zero | CpuFlags::Carry).AsByte(), 0x00_b}),
+    ::testing::Values(DaaTestParam{0x00_b, 0x00_b, CpuFlags::Zero.AsByte(), 0x00_b},
+                      DaaTestParam{0x00_b, 0x0A_b, 0x00_b, 0x10_b},
+                      DaaTestParam{CpuFlags::HalfCarry.AsByte(), 0x00_b, 0x00_b, 0x06_b},
+                      DaaTestParam{CpuFlags::Carry.AsByte(), 0x00_b, CpuFlags::Carry.AsByte(), 0x60_b},
+                      DaaTestParam{(CpuFlags::HalfCarry | CpuFlags::Carry).AsByte(), 0x00_b, CpuFlags::Carry.AsByte(),
+                                   0x66_b},
+                      DaaTestParam{0x00_b, 0x9A_b, (CpuFlags::Zero | CpuFlags::Carry).AsByte(), 0x00_b}),
     [](const testing::TestParamInfo<DaaTestWithoutSubtractFlag::ParamType>& info) {
         return std::format("{}_Flags{:02X}_Accumulator{:02X}", OpCodeToInstructionName(0x27_b),
                            std::to_integer<unsigned>(info.param.flags),
@@ -93,15 +93,15 @@ TEST_P(DaaTestWithSubtractFlag, ExecuteOpCode)
 
 INSTANTIATE_TEST_SUITE_P(
     DaaTest, DaaTestWithSubtractFlag,
-    ::testing::Values(
-        DaaTestParam{CpuFlags::Subtract.AsByte(), 0x00_b, (CpuFlags::Subtract | CpuFlags::Zero).AsByte(), 0x00_b},
-        DaaTestParam{CpuFlags::Subtract.AsByte(), 0x10_b, CpuFlags::Subtract.AsByte(), 0x10_b},
-        DaaTestParam{(CpuFlags::Subtract | CpuFlags::HalfCarry).AsByte(), 0x06_b,
-                     (CpuFlags::Subtract | CpuFlags::Zero).AsByte(), 0x00_b},
-        DaaTestParam{(CpuFlags::Subtract | CpuFlags::Carry).AsByte(), 0x60_b,
-                     (CpuFlags::Subtract | CpuFlags::Carry | CpuFlags::Zero).AsByte(), 0x00_b},
-        DaaTestParam{(CpuFlags::Subtract | CpuFlags::HalfCarry | CpuFlags::Carry).AsByte(), 0x66_b,
-                     (CpuFlags::Subtract | CpuFlags::Carry | CpuFlags::Zero).AsByte(), 0x00_b}),
+    ::testing::Values(DaaTestParam{CpuFlags::Subtract.AsByte(), 0x00_b, (CpuFlags::Subtract | CpuFlags::Zero).AsByte(),
+                                   0x00_b},
+                      DaaTestParam{CpuFlags::Subtract.AsByte(), 0x10_b, CpuFlags::Subtract.AsByte(), 0x10_b},
+                      DaaTestParam{(CpuFlags::Subtract | CpuFlags::HalfCarry).AsByte(), 0x06_b,
+                                   (CpuFlags::Subtract | CpuFlags::Zero).AsByte(), 0x00_b},
+                      DaaTestParam{(CpuFlags::Subtract | CpuFlags::Carry).AsByte(), 0x60_b,
+                                   (CpuFlags::Subtract | CpuFlags::Carry | CpuFlags::Zero).AsByte(), 0x00_b},
+                      DaaTestParam{(CpuFlags::Subtract | CpuFlags::HalfCarry | CpuFlags::Carry).AsByte(), 0x66_b,
+                                   (CpuFlags::Subtract | CpuFlags::Carry | CpuFlags::Zero).AsByte(), 0x00_b}),
     [](const testing::TestParamInfo<DaaTestWithSubtractFlag::ParamType>& info) {
         return std::format("{}_Flags{:02X}_Accumulator{:02X}", OpCodeToInstructionName(0x27_b),
                            std::to_integer<unsigned>(info.param.flags),

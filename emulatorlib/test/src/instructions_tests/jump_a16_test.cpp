@@ -16,7 +16,8 @@ protected:
     void SetUp() override
     {
         m_program.WriteProgram({0xC3_b, 0x50_b, 0x040_b});
-        EXPECT_CALL(m_addressableMock, ReadFromAddress(::testing::Le(0x7FFF))).WillRepeatedly(::testing::Return(0x00_b));
+        EXPECT_CALL(m_addressableMock, ReadFromAddress(::testing::Le(0x7FFF)))
+            .WillRepeatedly(::testing::Return(0x00_b));
     }
 };
 

@@ -15,7 +15,8 @@
 namespace EmulatorLib
 {
 
-[[nodiscard]] inline auto ExecuteLoadIndirectHlN8(AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler
+[[nodiscard]] inline auto ExecuteLoadIndirectHlN8(AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept
+    -> InstructionHandler
 {
     cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.programCounter++);
     co_yield std::monostate{};
@@ -23,8 +24,8 @@ namespace EmulatorLib
     addressBus.WriteToAddress(cpuRegisters.hlRegister, cpuRegisters.zRegister);
     co_yield std::monostate{};
 
-    // We need this co_return here to make sure the execution of the opcode takes 3 M-cycles. We cannot read the next instruction at the same
-    // time we write something on the data bus.
+    // We need this co_return here to make sure the execution of the opcode takes 3 M-cycles. We cannot read the next
+    // instruction at the same time we write something on the data bus.
     co_return;
 };
 

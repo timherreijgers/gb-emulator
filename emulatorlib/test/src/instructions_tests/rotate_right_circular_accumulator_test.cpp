@@ -27,7 +27,8 @@ protected:
     void SetUp() override
     {
         m_program.WriteProgram({0x0F_b});
-        EXPECT_CALL(m_addressableMock, ReadFromAddress(::testing::Le(0x7FFF))).WillRepeatedly(::testing::Return(0x00_b));
+        EXPECT_CALL(m_addressableMock, ReadFromAddress(::testing::Le(0x7FFF)))
+            .WillRepeatedly(::testing::Return(0x00_b));
     }
 };
 
@@ -47,10 +48,7 @@ TEST_P(RrcaTest, ExecutingOpCode)
 }
 
 INSTANTIATE_TEST_SUITE_P(RlcaTest, RrcaTest,
-                         ::testing::Values(
-                             RrcaTestParam{0x07_b, 0x83_b, true},
-                             RrcaTestParam{0xFF_b, 0xFF_b, true},
-                             RrcaTestParam{0xF0_b, 0x78_b, false},
-                             RrcaTestParam{0x0F_b, 0x87_b, true}));
+                         ::testing::Values(RrcaTestParam{0x07_b, 0x83_b, true}, RrcaTestParam{0xFF_b, 0xFF_b, true},
+                                           RrcaTestParam{0xF0_b, 0x78_b, false}, RrcaTestParam{0x0F_b, 0x87_b, true}));
 
 } // namespace EmulatorLib::Test

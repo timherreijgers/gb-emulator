@@ -26,8 +26,10 @@ inline auto ExecuteDaa(const AddressBus& /*addressBus*/, CpuRegisters& cpuRegist
     }
     else
     {
-        const auto addHalfCarryOffset = static_cast<bool>(cpuRegisters.flags & CpuFlags::HalfCarry.AsByte()) || (cpuRegisters.accumulator & 0x0F_b) > 0x09_b;
-        const auto addCarryOffset = static_cast<bool>(cpuRegisters.flags & CpuFlags::Carry.AsByte()) || (cpuRegisters.accumulator > 0x99_b);
+        const auto addHalfCarryOffset = static_cast<bool>(cpuRegisters.flags & CpuFlags::HalfCarry.AsByte())
+                                        || (cpuRegisters.accumulator & 0x0F_b) > 0x09_b;
+        const auto addCarryOffset
+            = static_cast<bool>(cpuRegisters.flags & CpuFlags::Carry.AsByte()) || (cpuRegisters.accumulator > 0x99_b);
 
         auto adjustment = 0x00_b;
         adjustment += addHalfCarryOffset ? 0x06_b : 0x00_b;

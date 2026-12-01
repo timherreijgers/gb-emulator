@@ -15,7 +15,8 @@
 namespace EmulatorLib
 {
 
-constexpr auto ExecuteAddAFromIndirectHL = [](const AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+constexpr auto ExecuteAddAFromIndirectHL
+    = [](const AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
     cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.hlRegister);
     co_yield std::monostate{};
 

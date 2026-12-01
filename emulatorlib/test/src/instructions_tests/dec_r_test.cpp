@@ -114,7 +114,8 @@ TEST_P(DecRTest, ExecutingOpCode_CarryFlagRemainsUnchangedWhenZero)
 
     m_cpu.Step();
     m_cpu.Step();
-    ASSERT_THAT(m_cpu.Registers().flags.value, ::testing::Eq(CpuFlags::Subtract.AsByte() | CpuFlags::HalfCarry.AsByte()));
+    ASSERT_THAT(m_cpu.Registers().flags.value,
+                ::testing::Eq(CpuFlags::Subtract.AsByte() | CpuFlags::HalfCarry.AsByte()));
 }
 
 TEST_P(DecRTest, ExecutingOpCode_CarryFlagRemainsUnchangedWhenOne)
@@ -131,14 +132,13 @@ TEST_P(DecRTest, ExecutingOpCode_CarryFlagRemainsUnchangedWhenOne)
 }
 
 INSTANTIATE_TEST_SUITE_P(DecRTest, DecRTest,
-                         ::testing::Values(
-                             InstructionPair{0x05_b, FunctionWrapper8Bit<RegisterB>()},
-                             InstructionPair{0x0D_b, FunctionWrapper8Bit<RegisterC>()},
-                             InstructionPair{0x15_b, FunctionWrapper8Bit<RegisterD>()},
-                             InstructionPair{0x1D_b, FunctionWrapper8Bit<RegisterE>()},
-                             InstructionPair{0x25_b, FunctionWrapper8Bit<RegisterH>()},
-                             InstructionPair{0x2D_b, FunctionWrapper8Bit<RegisterL>()},
-                             InstructionPair{0x3D_b, FunctionWrapper8Bit<RegisterA>()}),
+                         ::testing::Values(InstructionPair{0x05_b, FunctionWrapper8Bit<RegisterB>()},
+                                           InstructionPair{0x0D_b, FunctionWrapper8Bit<RegisterC>()},
+                                           InstructionPair{0x15_b, FunctionWrapper8Bit<RegisterD>()},
+                                           InstructionPair{0x1D_b, FunctionWrapper8Bit<RegisterE>()},
+                                           InstructionPair{0x25_b, FunctionWrapper8Bit<RegisterH>()},
+                                           InstructionPair{0x2D_b, FunctionWrapper8Bit<RegisterL>()},
+                                           InstructionPair{0x3D_b, FunctionWrapper8Bit<RegisterA>()}),
                          [](const testing::TestParamInfo<DecRTest::ParamType>& info) {
                              return std::string{OpCodeToInstructionName(info.param.instruction)};
                          });

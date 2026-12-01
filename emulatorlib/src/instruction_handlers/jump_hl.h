@@ -14,7 +14,8 @@
 namespace EmulatorLib
 {
 
-[[nodiscard]] inline auto ExecuteJumpHl(AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler
+[[nodiscard]] inline auto ExecuteJumpHl(AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept
+    -> InstructionHandler
 {
     cpuRegisters.programCounter = cpuRegisters.hlRegister.value;
     co_return;

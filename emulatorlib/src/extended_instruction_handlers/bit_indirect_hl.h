@@ -19,16 +19,19 @@ namespace EmulatorLib
 
 template <uint8_t Bit>
     requires UtilityLib::ValidBitMask<Bit>
-constexpr auto ExecuteBitIndirectHL = [](AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
-    cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.hlRegister);
-    co_yield std::monostate{};
+constexpr auto ExecuteBitIndirectHL
+    = [](AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+          cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.hlRegister);
+          co_yield std::monostate{};
 
-    cpuRegisters.flags &= ~(CpuFlags::Zero | CpuFlags::Subtract).AsByte();
-    cpuRegisters.flags |= CpuFlags::HalfCarry.AsByte();
-    cpuRegisters.flags |= static_cast<bool>(cpuRegisters.zRegister & UtilityLib::BitMask<Bit>) ? 0x00_b : CpuFlags::Zero.AsByte();
+          cpuRegisters.flags &= ~(CpuFlags::Zero | CpuFlags::Subtract).AsByte();
+          cpuRegisters.flags |= CpuFlags::HalfCarry.AsByte();
+          cpuRegisters.flags |= static_cast<bool>(cpuRegisters.zRegister & UtilityLib::BitMask<Bit>) ?
+                                    0x00_b :
+                                    CpuFlags::Zero.AsByte();
 
-    co_return;
-};
+          co_return;
+      };
 
 constexpr auto ExecuteBit0IndirectHL = ExecuteBitIndirectHL<0>;
 constexpr auto ExecuteBit1IndirectHL = ExecuteBitIndirectHL<1>;

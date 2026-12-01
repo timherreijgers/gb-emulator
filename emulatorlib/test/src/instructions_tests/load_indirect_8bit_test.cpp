@@ -53,18 +53,18 @@ TEST_P(LoadIndirect8BitTest, ExecutingOpCode)
     ASSERT_THAT(m_cpu.Registers().instructionRegister, ::testing::Eq(0x00_b));
 }
 
-INSTANTIATE_TEST_SUITE_P(LoadIndirect8BitTest, LoadIndirect8BitTest,
-                         ::testing::Values(
-                             InstructionPair{0x02_b, FunctionWrapper16Bit<RegisterBC>(), FunctionWrapper8Bit<RegisterA>()},
-                             InstructionPair{0x12_b, FunctionWrapper16Bit<RegisterDE>(), FunctionWrapper8Bit<RegisterA>()},
-                             InstructionPair{0x70_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterB>()},
-                             InstructionPair{0x71_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterC>()},
-                             InstructionPair{0x72_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterD>()},
-                             InstructionPair{0x73_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterE>()},
-                             InstructionPair{0x77_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterA>()}),
-                         [](const testing::TestParamInfo<LoadIndirect8BitTest::ParamType>& info) {
-                             return std::string{OpCodeToInstructionName(info.param.instruction)};
-                         });
+INSTANTIATE_TEST_SUITE_P(
+    LoadIndirect8BitTest, LoadIndirect8BitTest,
+    ::testing::Values(InstructionPair{0x02_b, FunctionWrapper16Bit<RegisterBC>(), FunctionWrapper8Bit<RegisterA>()},
+                      InstructionPair{0x12_b, FunctionWrapper16Bit<RegisterDE>(), FunctionWrapper8Bit<RegisterA>()},
+                      InstructionPair{0x70_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterB>()},
+                      InstructionPair{0x71_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterC>()},
+                      InstructionPair{0x72_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterD>()},
+                      InstructionPair{0x73_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterE>()},
+                      InstructionPair{0x77_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterA>()}),
+    [](const testing::TestParamInfo<LoadIndirect8BitTest::ParamType>& info) {
+        return std::string{OpCodeToInstructionName(info.param.instruction)};
+    });
 
 using LoadIndirect8BitHLTest = LoadIndirect8BitTest;
 
@@ -86,12 +86,12 @@ TEST_P(LoadIndirect8BitHLTest, ExecutingOpCode)
     ASSERT_THAT(m_cpu.Registers().instructionRegister, ::testing::Eq(0x00_b));
 }
 
-INSTANTIATE_TEST_SUITE_P(LoadIndirect8BitHLTest, LoadIndirect8BitHLTest,
-                         ::testing::Values(
-                             InstructionPair{0x74_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterH>()},
-                             InstructionPair{0x75_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterL>()}),
-                         [](const testing::TestParamInfo<LoadIndirect8BitTest::ParamType>& info) {
-                             return std::string{OpCodeToInstructionName(info.param.instruction)};
-                         });
+INSTANTIATE_TEST_SUITE_P(
+    LoadIndirect8BitHLTest, LoadIndirect8BitHLTest,
+    ::testing::Values(InstructionPair{0x74_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterH>()},
+                      InstructionPair{0x75_b, FunctionWrapper16Bit<RegisterHL>(), FunctionWrapper8Bit<RegisterL>()}),
+    [](const testing::TestParamInfo<LoadIndirect8BitTest::ParamType>& info) {
+        return std::string{OpCodeToInstructionName(info.param.instruction)};
+    });
 
 } // namespace EmulatorLib::Test

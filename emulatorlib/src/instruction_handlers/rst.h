@@ -17,7 +17,8 @@ constexpr auto ExecuteRst = [](AddressBus& addressBus, CpuRegisters& cpuRegister
     cpuRegisters.stackPointer--;
     co_yield std::monostate{};
 
-    addressBus.WriteToAddress(cpuRegisters.stackPointer, static_cast<std::byte>(cpuRegisters.programCounter.value >> 8));
+    addressBus.WriteToAddress(cpuRegisters.stackPointer,
+                              static_cast<std::byte>(cpuRegisters.programCounter.value >> 8));
     cpuRegisters.stackPointer--;
     co_yield std::monostate{};
 

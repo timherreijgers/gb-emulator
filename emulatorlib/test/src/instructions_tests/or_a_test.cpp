@@ -81,8 +81,7 @@ TEST_F(OrATest, ExecutingOpCode_SetsZeroFlag)
 
     m_cpu.Step();
     m_cpu.Step();
-    ASSERT_THAT(m_cpu.Registers().flags,
-                ::testing::Eq(CpuFlags::Zero.AsByte() | 0x00_b));
+    ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq(CpuFlags::Zero.AsByte() | 0x00_b));
 }
 
 TEST_F(OrATest, ExecutingOpCode_ClearsZeroFlag)

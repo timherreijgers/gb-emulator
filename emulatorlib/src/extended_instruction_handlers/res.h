@@ -18,11 +18,12 @@ namespace EmulatorLib
 
 template <ReturnsRegister8Bit TargetRegister, uint8_t Bit>
     requires UtilityLib::ValidBitMask<Bit>
-constexpr auto ExecuteRes = [](const AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
-    TargetRegister{}(cpuRegisters) &= ~UtilityLib::BitMask<Bit>;
+constexpr auto ExecuteRes
+    = [](const AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+          TargetRegister{}(cpuRegisters) &= ~UtilityLib::BitMask<Bit>;
 
-    co_return;
-};
+          co_return;
+      };
 
 constexpr auto ExecuteRes0B = ExecuteRes<RegisterB, 0>;
 constexpr auto ExecuteRes0C = ExecuteRes<RegisterC, 0>;

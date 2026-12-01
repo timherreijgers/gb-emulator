@@ -27,7 +27,8 @@ struct InstructionPair
 
 } // namespace
 
-class LoadRegisterIndirectRegister16BitTest : public InstructionTestBase, public ::testing::WithParamInterface<InstructionPair>
+class LoadRegisterIndirectRegister16BitTest : public InstructionTestBase,
+                                              public ::testing::WithParamInterface<InstructionPair>
 {
 protected:
     void SetUp() override
@@ -58,19 +59,23 @@ TEST_P(LoadRegisterIndirectRegister16BitTest, ExecutingOpCode)
     ASSERT_THAT(m_cpu.Registers().instructionRegister, ::testing::Eq(0x00_b));
 }
 
-INSTANTIATE_TEST_SUITE_P(LoadRegisterHlIndirectTest, LoadRegisterIndirectRegister16BitTest,
-                         ::testing::Values(
-                             InstructionPair{0x0A_b, FunctionWrapper8Bit<RegisterA>(), FunctionWrapper16Bit<RegisterBC>()},
-                             InstructionPair{0x1A_b, FunctionWrapper8Bit<RegisterA>(), FunctionWrapper16Bit<RegisterDE>()},
-                             InstructionPair{0x2A_b, FunctionWrapper8Bit<RegisterA>(), FunctionWrapper16Bit<RegisterHL>(), [](auto val) {
-                                                 return val + 1;
-                                             }},
-                             InstructionPair{0x3A_b, FunctionWrapper8Bit<RegisterA>(), FunctionWrapper16Bit<RegisterHL>(), [](auto val) {
-                                                 return val - 1;
-                                             }},
-                             InstructionPair{0x46_b, FunctionWrapper8Bit<RegisterB>(), FunctionWrapper16Bit<RegisterHL>()}, InstructionPair{0x4E_b, FunctionWrapper8Bit<RegisterC>(), FunctionWrapper16Bit<RegisterHL>()}, InstructionPair{0x56_b, FunctionWrapper8Bit<RegisterD>(), FunctionWrapper16Bit<RegisterHL>()}, InstructionPair{0x5E_b, FunctionWrapper8Bit<RegisterE>(), FunctionWrapper16Bit<RegisterHL>()}, InstructionPair{0x66_b, FunctionWrapper8Bit<RegisterH>(), FunctionWrapper16Bit<RegisterHL>()}, InstructionPair{0x6E_b, FunctionWrapper8Bit<RegisterL>(), FunctionWrapper16Bit<RegisterHL>()}, InstructionPair{0x7E_b, FunctionWrapper8Bit<RegisterA>(), FunctionWrapper16Bit<RegisterHL>()}),
-                         [](const testing::TestParamInfo<LoadRegisterIndirectRegister16BitTest::ParamType>& info) {
-                             return std::string{OpCodeToInstructionName(info.param.instruction)};
-                         });
+INSTANTIATE_TEST_SUITE_P(
+    LoadRegisterHlIndirectTest, LoadRegisterIndirectRegister16BitTest,
+    ::testing::Values(InstructionPair{0x0A_b, FunctionWrapper8Bit<RegisterA>(), FunctionWrapper16Bit<RegisterBC>()},
+                      InstructionPair{0x1A_b, FunctionWrapper8Bit<RegisterA>(), FunctionWrapper16Bit<RegisterDE>()},
+                      InstructionPair{0x2A_b, FunctionWrapper8Bit<RegisterA>(), FunctionWrapper16Bit<RegisterHL>(),
+                                      [](auto val) { return val + 1; }},
+                      InstructionPair{0x3A_b, FunctionWrapper8Bit<RegisterA>(), FunctionWrapper16Bit<RegisterHL>(),
+                                      [](auto val) { return val - 1; }},
+                      InstructionPair{0x46_b, FunctionWrapper8Bit<RegisterB>(), FunctionWrapper16Bit<RegisterHL>()},
+                      InstructionPair{0x4E_b, FunctionWrapper8Bit<RegisterC>(), FunctionWrapper16Bit<RegisterHL>()},
+                      InstructionPair{0x56_b, FunctionWrapper8Bit<RegisterD>(), FunctionWrapper16Bit<RegisterHL>()},
+                      InstructionPair{0x5E_b, FunctionWrapper8Bit<RegisterE>(), FunctionWrapper16Bit<RegisterHL>()},
+                      InstructionPair{0x66_b, FunctionWrapper8Bit<RegisterH>(), FunctionWrapper16Bit<RegisterHL>()},
+                      InstructionPair{0x6E_b, FunctionWrapper8Bit<RegisterL>(), FunctionWrapper16Bit<RegisterHL>()},
+                      InstructionPair{0x7E_b, FunctionWrapper8Bit<RegisterA>(), FunctionWrapper16Bit<RegisterHL>()}),
+    [](const testing::TestParamInfo<LoadRegisterIndirectRegister16BitTest::ParamType>& info) {
+        return std::string{OpCodeToInstructionName(info.param.instruction)};
+    });
 
 } // namespace EmulatorLib::Test

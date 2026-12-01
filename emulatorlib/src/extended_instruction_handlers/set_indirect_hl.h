@@ -18,16 +18,17 @@ namespace EmulatorLib
 
 template <uint8_t Bit>
     requires UtilityLib::ValidBitMask<Bit>
-constexpr auto ExecuteSetIndirectHL = [](AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
-    cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.hlRegister);
-    co_yield std::monostate{};
+constexpr auto ExecuteSetIndirectHL
+    = [](AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+          cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.hlRegister);
+          co_yield std::monostate{};
 
-    cpuRegisters.zRegister |= UtilityLib::BitMask<Bit>;
-    addressBus.WriteToAddress(cpuRegisters.hlRegister, cpuRegisters.zRegister);
-    co_yield std::monostate{};
+          cpuRegisters.zRegister |= UtilityLib::BitMask<Bit>;
+          addressBus.WriteToAddress(cpuRegisters.hlRegister, cpuRegisters.zRegister);
+          co_yield std::monostate{};
 
-    co_return;
-};
+          co_return;
+      };
 
 constexpr auto ExecuteSet0IndirectHL = ExecuteSetIndirectHL<0>;
 constexpr auto ExecuteSet1IndirectHL = ExecuteSetIndirectHL<1>;

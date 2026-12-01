@@ -17,7 +17,8 @@ namespace EmulatorLib
 {
 
 template <ReturnsRegister8Bit TargetRegister>
-constexpr auto ExecuteSwap = [](const AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+constexpr auto ExecuteSwap
+    = [](const AddressBus& /*addressBus*/, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
     auto& targetRegister = TargetRegister{}(cpuRegisters);
     const auto result = (targetRegister << 4) | (targetRegister >> 4);
     targetRegister = result;

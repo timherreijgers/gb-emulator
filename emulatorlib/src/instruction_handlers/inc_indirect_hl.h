@@ -16,7 +16,8 @@
 namespace EmulatorLib
 {
 
-[[nodiscard]] inline auto ExecuteIncIndirectHL(AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler
+[[nodiscard]] inline auto ExecuteIncIndirectHL(AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept
+    -> InstructionHandler
 {
     cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.hlRegister);
     co_yield std::monostate{};

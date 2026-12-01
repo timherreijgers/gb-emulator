@@ -15,8 +15,10 @@
 namespace EmulatorLib
 {
 
-template <ReturnsRegister8Bit RegisterDestination, ReturnsRegister16Bit RegisterSource, RegisterModifier16Bit Modifier = RegisterNoModifier>
-constexpr auto ExecuteLoadRIndirectRr = [](AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+template <ReturnsRegister8Bit RegisterDestination, ReturnsRegister16Bit RegisterSource,
+          RegisterModifier16Bit Modifier = RegisterNoModifier>
+constexpr auto ExecuteLoadRIndirectRr
+    = [](AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
     const auto address = RegisterSource{}(cpuRegisters).value;
     Modifier{}(RegisterSource{}(cpuRegisters));
     const auto value = addressBus.ReadFromAddress(address);
@@ -28,8 +30,10 @@ constexpr auto ExecuteLoadRIndirectRr = [](AddressBus& addressBus, CpuRegisters&
 
 constexpr auto ExecuteLoadIndirectAFromBC = ExecuteLoadRIndirectRr<RegisterA, RegisterBC>;
 constexpr auto ExecuteLoadIndirectAFromDE = ExecuteLoadRIndirectRr<RegisterA, RegisterDE>;
-constexpr auto ExecuteLoadIndirectAFromHLIncrement = ExecuteLoadRIndirectRr<RegisterA, RegisterHL, Register16BitIncrement>;
-constexpr auto ExecuteLoadIndirectAFromHLDecrement = ExecuteLoadRIndirectRr<RegisterA, RegisterHL, Register16BitDecrement>;
+constexpr auto ExecuteLoadIndirectAFromHLIncrement
+    = ExecuteLoadRIndirectRr<RegisterA, RegisterHL, Register16BitIncrement>;
+constexpr auto ExecuteLoadIndirectAFromHLDecrement
+    = ExecuteLoadRIndirectRr<RegisterA, RegisterHL, Register16BitDecrement>;
 constexpr auto ExecuteLoadIndirectBFromHL = ExecuteLoadRIndirectRr<RegisterB, RegisterHL>;
 constexpr auto ExecuteLoadIndirectCFromHL = ExecuteLoadRIndirectRr<RegisterC, RegisterHL>;
 constexpr auto ExecuteLoadIndirectDFromHL = ExecuteLoadRIndirectRr<RegisterD, RegisterHL>;

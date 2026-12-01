@@ -106,8 +106,7 @@ TEST_P(AndRTest, ExecutingOpCode_SetsZeroFlag)
 
     m_cpu.Step();
     m_cpu.Step();
-    ASSERT_THAT(m_cpu.Registers().flags,
-                ::testing::Eq(CpuFlags::Zero.AsByte() | CpuFlags::HalfCarry.AsByte()));
+    ASSERT_THAT(m_cpu.Registers().flags, ::testing::Eq(CpuFlags::Zero.AsByte() | CpuFlags::HalfCarry.AsByte()));
 }
 
 TEST_P(AndRTest, ExecutingOpCode_ClearsZeroFlag)
@@ -125,13 +124,12 @@ TEST_P(AndRTest, ExecutingOpCode_ClearsZeroFlag)
 }
 
 INSTANTIATE_TEST_SUITE_P(AndRTest, AndRTest,
-                         ::testing::Values(
-                             InstructionPair{0xA0_b, FunctionWrapper8Bit<RegisterB>()},
-                             InstructionPair{0xA1_b, FunctionWrapper8Bit<RegisterC>()},
-                             InstructionPair{0xA2_b, FunctionWrapper8Bit<RegisterD>()},
-                             InstructionPair{0xA3_b, FunctionWrapper8Bit<RegisterE>()},
-                             InstructionPair{0xA4_b, FunctionWrapper8Bit<RegisterH>()},
-                             InstructionPair{0xA5_b, FunctionWrapper8Bit<RegisterL>()}),
+                         ::testing::Values(InstructionPair{0xA0_b, FunctionWrapper8Bit<RegisterB>()},
+                                           InstructionPair{0xA1_b, FunctionWrapper8Bit<RegisterC>()},
+                                           InstructionPair{0xA2_b, FunctionWrapper8Bit<RegisterD>()},
+                                           InstructionPair{0xA3_b, FunctionWrapper8Bit<RegisterE>()},
+                                           InstructionPair{0xA4_b, FunctionWrapper8Bit<RegisterH>()},
+                                           InstructionPair{0xA5_b, FunctionWrapper8Bit<RegisterL>()}),
                          [](const testing::TestParamInfo<AndRTest::ParamType>& info) {
                              return std::string{OpCodeToInstructionName(info.param.instruction)};
                          });

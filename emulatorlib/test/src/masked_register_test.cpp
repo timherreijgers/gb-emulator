@@ -61,8 +61,11 @@ TEST(MaskedRegister8BitTest, Add_DoesNotCarryFromMaskedBits)
 
 TEST(MaskedRegister8BitTest, Read_WhenUnmaskedBitsDefaultToOne_ReturnsOnesForUnmaskedBits)
 {
+    static_assert(static_cast<uint8_t>(UnmaskedBitValue::ZERO) == 0);
+    static_assert(static_cast<uint8_t>(UnmaskedBitValue::ONE) == 1);
+
     auto backing = 0x00_b;
-    Register8Bit reg{backing, 0x0F_b, true};
+    const Register8Bit reg{backing, 0x0F_b, UnmaskedBitValue::ONE};
 
     ASSERT_THAT(static_cast<std::byte>(reg), ::testing::Eq(0xF0_b));
 }
@@ -148,6 +151,7 @@ TEST_P(MaskedRegister16BitTest, BitMask_PropagatesToUpperRegister_ThroughUpperBy
     ASSERT_THAT(backing, ::testing::Eq(0xFF00_u16 & mask));
 }
 
-INSTANTIATE_TEST_SUITE_P(MaskedRegister16BitTest, MaskedRegister16BitTest, ::testing::Values(0xFFF0_u16, 0x0FFF_u16, 0xFFFF_u16));
+INSTANTIATE_TEST_SUITE_P(MaskedRegister16BitTest, MaskedRegister16BitTest,
+                         ::testing::Values(0xFFF0_u16, 0x0FFF_u16, 0xFFFF_u16));
 
 } // namespace EmulatorLib::Test

@@ -15,11 +15,13 @@
 namespace EmulatorLib
 {
 
-constexpr auto ExecuteCpAFromIndirectHL = [](const AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+constexpr auto ExecuteCpAFromIndirectHL
+    = [](const AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
     cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.hlRegister);
     co_yield std::monostate{};
 
-    const auto [result, carry] = UtilityLib::SubWithBorrow(cpuRegisters.accumulator.value, cpuRegisters.zRegister.value);
+    const auto [result, carry]
+        = UtilityLib::SubWithBorrow(cpuRegisters.accumulator.value, cpuRegisters.zRegister.value);
 
     ApplySubtractionFlags(cpuRegisters, result, carry);
     co_return;

@@ -14,7 +14,8 @@ namespace EmulatorLib
 {
 
 template <CpuRegisterPredicate Predicate>
-constexpr auto ExecuteRetConditional = [](const AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
+constexpr auto ExecuteRetConditional
+    = [](const AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
     if (!Predicate{}(cpuRegisters))
     {
         co_yield std::monostate{};
