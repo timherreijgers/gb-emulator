@@ -25,16 +25,28 @@ constexpr std::array g_interruptsByPriority{
 
 void InterruptController::WriteToAddress(uint16_t address, std::byte data) noexcept
 {
-    if (address == g_interruptRequestedRegisterAddress) { m_interruptRequested = data; }
+    if (address == g_interruptRequestedRegisterAddress)
+    {
+        m_interruptRequested = data;
+    }
 
-    if (address == g_interruptEnableRegisterAddress) { m_interruptEnable = data; }
+    if (address == g_interruptEnableRegisterAddress)
+    {
+        m_interruptEnable = data;
+    }
 }
 
 auto InterruptController::ReadFromAddress(uint16_t address) const noexcept -> std::byte
 {
-    if (address == g_interruptRequestedRegisterAddress) { return m_interruptRequested; }
+    if (address == g_interruptRequestedRegisterAddress)
+    {
+        return m_interruptRequested;
+    }
 
-    if (address == g_interruptEnableRegisterAddress) { return m_interruptEnable; }
+    if (address == g_interruptEnableRegisterAddress)
+    {
+        return m_interruptEnable;
+    }
 
     return 0x00_b;
 }

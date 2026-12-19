@@ -20,7 +20,7 @@ namespace
 struct InstructionPair
 {
     std::byte instruction;
-    std::function<Register8Bit&(CpuRegisters&)> targetRegister;
+    std::function<Register8BitRef&(CpuRegisters&)> targetRegister;
 };
 
 } // namespace

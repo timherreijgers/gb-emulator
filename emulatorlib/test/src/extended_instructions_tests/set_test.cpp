@@ -22,7 +22,7 @@ struct SetInstruction
 {
     std::byte instruction;
     std::byte bitMask;
-    std::function<Register8Bit&(CpuRegisters&)> targetRegister;
+    std::function<Register8BitRef&(CpuRegisters&)> targetRegister;
 };
 
 } // namespace

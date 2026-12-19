@@ -10,7 +10,10 @@
 template <>
 struct std::formatter<EmulatorLib::CpuRegisters>
 {
-    constexpr auto parse(std::format_parse_context& ctx) { return ctx.begin(); }
+    constexpr auto parse(std::format_parse_context& ctx)
+    {
+        return ctx.begin();
+    }
 
     auto format(const EmulatorLib::CpuRegisters& obj, std::format_context& ctx) const
     {
@@ -43,7 +46,10 @@ int main(int argc, char * argv[])
 
     try
     {
-        while (true) { cpu.Step(); }
+        while (true)
+        {
+            cpu.Step();
+        }
     }
     catch (const std::exception& e)
     {

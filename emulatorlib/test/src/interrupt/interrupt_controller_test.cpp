@@ -21,7 +21,10 @@ TEST_F(InterruptControllerTest, ReadFromAllAddresses_ExceptFF0F_ReturnsZero)
 {
     for (uint16_t address = 0; address < 0xFFFF; address++)
     {
-        if (address == 0xFF0F) { continue; }
+        if (address == 0xFF0F)
+        {
+            continue;
+        }
 
         ASSERT_THAT(m_interruptController.ReadFromAddress(address), ::testing::Eq(0x00_b))
             << std::format("Address: 0x{:04X}", address);
@@ -51,7 +54,10 @@ TEST_F(InterruptControllerTest, WriteToAddressNotSupported_DoesNotSetValueInAddr
 {
     for (uint16_t address = 0; address < 0xFFFF; address++)
     {
-        if (address == 0xFF0F || address == 0xFFFF) { continue; }
+        if (address == 0xFF0F || address == 0xFFFF)
+        {
+            continue;
+        }
 
         m_interruptController.WriteToAddress(address, 0x0F_b);
         ASSERT_THAT(m_interruptController.ReadFromAddress(address), ::testing::Eq(0x00_b));

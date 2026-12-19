@@ -53,7 +53,7 @@ protected:
 | `cartridge_test.cpp`                                        | ROM loading, data access                                                                 |
 | `cartridge_header_test.cpp`                                 | Nintendo logo, title, cartridge type, ROM size, checksum validation                      |
 | `ram_test.cpp`                                              | Initial RAM contents and read/write access                                               |
-| `masked_register_test.cpp`                                  | Register masks, synthesized read-one bits, XOR assignment, and byte sub-register propagation   |
+| `masked_register_test.cpp`                                  | Reference-backed register masks, synthesized read-one bits, XOR assignment, and byte sub-register propagation |
 | `flag_helpers_test.cpp`                                     | Addition, subtraction, AND, OR, and XOR flag calculations                                |
 
 ### Interrupt Tests (`emulatorlib/test/src/interrupt/`)

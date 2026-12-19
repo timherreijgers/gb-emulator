@@ -26,7 +26,10 @@ template <IntegralOrByte T>
 [[nodiscard]] constexpr auto AddWithCarryIn(T left, T right, bool carryIn) noexcept -> MathematicalResult<T>
 {
     const auto [result, carryBits] = AddWithCarry(left, right);
-    if (!carryIn) { return {result, carryBits}; }
+    if (!carryIn)
+    {
+        return {result, carryBits};
+    }
 
     const auto [resultWithCarry, carryBitsWithCarry] = AddWithCarry(result, static_cast<T>(1));
     return {resultWithCarry, static_cast<T>(carryBits | carryBitsWithCarry)};

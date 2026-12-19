@@ -19,7 +19,7 @@ namespace
 struct RrInstruction
 {
     std::byte instruction;
-    std::function<Register8Bit&(CpuRegisters&)> targetRegister;
+    std::function<Register8BitRef&(CpuRegisters&)> targetRegister;
 };
 
 } // namespace
@@ -27,7 +27,10 @@ struct RrInstruction
 class RrTest : public InstructionTestBase, public ::testing::WithParamInterface<RrInstruction>
 {
 protected:
-    void SetUp() override { m_program.WriteProgram({0xCB_b, GetParam().instruction}); }
+    void SetUp() override
+    {
+        m_program.WriteProgram({0xCB_b, GetParam().instruction});
+    }
 };
 
 TEST_P(RrTest, ExecutingOpcode)

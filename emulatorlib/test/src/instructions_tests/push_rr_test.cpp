@@ -15,7 +15,7 @@ namespace
 {
 
 template <typename T>
-[[nodiscard]] auto FunctionWrapper16Bit() -> std::function<Register16Bit&(CpuRegisters&)>
+[[nodiscard]] auto FunctionWrapper16Bit() -> std::function<Register16BitRef&(CpuRegisters&)>
 {
     return T{};
 }
@@ -23,7 +23,7 @@ template <typename T>
 struct InstructionPair
 {
     std::byte instruction;
-    std::function<Register16Bit&(CpuRegisters&)> sourceRegister;
+    std::function<Register16BitRef&(CpuRegisters&)> sourceRegister;
     uint16_t mask = 0xFFFF;
 };
 

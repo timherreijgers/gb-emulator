@@ -30,7 +30,8 @@ Unrelated writes are ignored and unrelated reads return zero for compatibility w
 Requests coalesce; there is no event queue or signal-edge tracking. Future peripherals must request on the
 appropriate signal edge, rather than repeatedly requesting while their signal remains asserted.
 
-IF uses `Register8Bit` with mask `0x1F` and `unmaskedBitValue = UnmaskedBitValue::ONE`; IE is a full byte.
+IF uses an owned `Register8Bit` with mask `0x1F` and `unmaskedBitValue = UnmaskedBitValue::ONE`; IE uses an
+owned `Register8Bit` with the full-byte default mask.
 See [Registers](09-registers.md) for synthesized read bits.
 
 `HighestPriorityPending` examines IE AND IF without consuming the request, checking the five supported sources in

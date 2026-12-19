@@ -14,13 +14,13 @@ namespace EmulatorLib::Test
 {
 
 template <typename T>
-[[nodiscard]] auto FunctionWrapper8Bit() -> std::function<Register8Bit&(CpuRegisters&)>
+[[nodiscard]] auto FunctionWrapper8Bit() -> std::function<Register8BitRef&(CpuRegisters&)>
 {
     return T{};
 }
 
 template <typename T>
-[[nodiscard]] auto FunctionWrapper16Bit() -> std::function<Register16Bit&(CpuRegisters&)>
+[[nodiscard]] auto FunctionWrapper16Bit() -> std::function<Register16BitRef&(CpuRegisters&)>
 {
     return T{};
 }

@@ -18,12 +18,29 @@ struct InstructionHandler
     {
         std::exception_ptr m_exception;
 
-        InstructionHandler get_return_object() { return {InstructionHandler(this)}; }
-        std::suspend_always initial_suspend() noexcept { return {}; }
-        std::suspend_always final_suspend() noexcept { return {}; }
-        std::suspend_always yield_value(std::monostate) noexcept { return {}; }
-        void return_void() noexcept {}
-        void unhandled_exception() noexcept { m_exception = std::current_exception(); }
+        InstructionHandler get_return_object()
+        {
+            return {InstructionHandler(this)};
+        }
+        std::suspend_always initial_suspend() noexcept
+        {
+            return {};
+        }
+        std::suspend_always final_suspend() noexcept
+        {
+            return {};
+        }
+        std::suspend_always yield_value(std::monostate) noexcept
+        {
+            return {};
+        }
+        void return_void() noexcept
+        {
+        }
+        void unhandled_exception() noexcept
+        {
+            m_exception = std::current_exception();
+        }
     };
 
     InstructionHandler() = default;
@@ -36,7 +53,10 @@ struct InstructionHandler
     InstructionHandler(InstructionHandler&) = delete;
     InstructionHandler operator=(InstructionHandler&) = delete;
 
-    InstructionHandler(InstructionHandler&& other) noexcept { std::swap(m_handle, other.m_handle); }
+    InstructionHandler(InstructionHandler&& other) noexcept
+    {
+        std::swap(m_handle, other.m_handle);
+    }
 
     InstructionHandler& operator=(InstructionHandler&& other) noexcept
     {
@@ -47,11 +67,19 @@ struct InstructionHandler
     using handle = std::coroutine_handle<promise_type>;
     handle m_handle;
 
-    explicit InstructionHandler(promise_type * promise) : m_handle(handle::from_promise(*promise)) {}
+    explicit InstructionHandler(promise_type * promise) : m_handle(handle::from_promise(*promise))
+    {
+    }
 
-    [[nodiscard]] auto HasException() const noexcept -> bool { return m_handle && m_handle.promise().m_exception; }
+    [[nodiscard]] auto HasException() const noexcept -> bool
+    {
+        return m_handle && m_handle.promise().m_exception;
+    }
 
-    [[nodiscard]] auto Exception() const noexcept -> std::exception_ptr { return m_handle.promise().m_exception; }
+    [[nodiscard]] auto Exception() const noexcept -> std::exception_ptr
+    {
+        return m_handle.promise().m_exception;
+    }
 };
 
 } // namespace EmulatorLib

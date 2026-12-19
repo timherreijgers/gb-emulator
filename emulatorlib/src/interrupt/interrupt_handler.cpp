@@ -10,7 +10,10 @@ namespace EmulatorLib
 
 auto GetInterruptAddress(std::optional<Interrupt> interrupt) noexcept -> uint16_t
 {
-    if (!interrupt) { return 0x00_u16; }
+    if (!interrupt)
+    {
+        return 0x00_u16;
+    }
 
     switch (*interrupt)
     {
