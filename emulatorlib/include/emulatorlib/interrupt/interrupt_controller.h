@@ -28,10 +28,10 @@ public:
     auto HighestPriorityPending() const -> std::optional<Interrupt> override;
 
 private:
-    std::byte m_interruptRequestedBacking = 0x00_b;
+    // std::byte m_interruptRequestedBacking = 0x00_b;
 
-    Register8Bit m_interruptRequested{m_interruptRequestedBacking, 0x1F_b, UnmaskedBitValue::ONE};
-    std::byte m_interruptEnable = 0x00_b;
+    Register8Bit m_interruptRequested{0x00_b, 0x1F_b, UnmaskedBitValue::ONE};
+    Register8Bit m_interruptEnable{0x00_b};
 };
 
 } // namespace EmulatorLib

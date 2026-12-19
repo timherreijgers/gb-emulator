@@ -23,7 +23,10 @@ constexpr auto ExecuteJump = [](AddressBus& addressBus, CpuRegisters& cpuRegiste
     cpuRegisters.wRegister = addressBus.ReadFromAddress(cpuRegisters.programCounter++);
     co_yield std::monostate{};
 
-    if (!Predicate{}(cpuRegisters)) { co_return; }
+    if (!Predicate{}(cpuRegisters))
+    {
+        co_return;
+    }
 
     cpuRegisters.programCounter = cpuRegisters.wzRegister.value;
     co_yield std::monostate{};
@@ -43,7 +46,10 @@ constexpr auto ExecuteJumpRelative
     cpuRegisters.zRegister = addressBus.ReadFromAddress(cpuRegisters.programCounter++);
     co_yield std::monostate{};
 
-    if (!Predicate{}(cpuRegisters)) { co_return; }
+    if (!Predicate{}(cpuRegisters))
+    {
+        co_return;
+    }
 
     const auto zSign = static_cast<bool>(cpuRegisters.zRegister.value & UtilityLib::BitMask<7>);
     const auto [result, carryPerBit]

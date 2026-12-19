@@ -18,8 +18,8 @@ namespace
 struct InstructionPair
 {
     std::byte instruction;
-    std::function<Register8Bit&(CpuRegisters&)> destinationRegister;
-    std::function<Register16Bit&(CpuRegisters&)> sourceRegister;
+    std::function<Register8BitRef&(CpuRegisters&)> destinationRegister;
+    std::function<Register16BitRef&(CpuRegisters&)> sourceRegister;
     std::function<uint16_t(uint16_t value)> operand = [](auto val) {
         return val;
     };

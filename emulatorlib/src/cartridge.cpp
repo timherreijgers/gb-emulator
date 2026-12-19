@@ -31,10 +31,16 @@ constexpr std::array<std::byte, 4 * 12> g_nintendoLogoData
     std::vector<std::byte> romData;
     std::ifstream romFile(romPath, std::ios::ate | std::ios::binary);
 
-    if (!romFile.is_open()) { throw std::runtime_error(std::format("Failed to open ROM file {}", romPath.string())); }
+    if (!romFile.is_open())
+    {
+        throw std::runtime_error(std::format("Failed to open ROM file {}", romPath.string()));
+    }
 
     const auto diskRomSize = romFile.tellg();
-    if (diskRomSize < 0x0150 || diskRomSize > 0x800000) { throw InvalidRomException(romPath); }
+    if (diskRomSize < 0x0150 || diskRomSize > 0x800000)
+    {
+        throw InvalidRomException(romPath);
+    }
 
     romData.resize(static_cast<size_t>(diskRomSize));
     romFile.seekg(0);
@@ -46,7 +52,10 @@ constexpr std::array<std::byte, 4 * 12> g_nintendoLogoData
     }
 
     const auto romSizeShift = std::to_underlying(romData[0x0148]);
-    if (romSizeShift > 0x08) { throw InvalidRomException(romPath); }
+    if (romSizeShift > 0x08)
+    {
+        throw InvalidRomException(romPath);
+    }
 
     const auto calculatedRomSizeFromHeader = 0x8000Uz * (1 << romSizeShift);
 
@@ -68,7 +77,10 @@ auto Cartridge::HasValidNintendoLogo() const noexcept -> bool
 {
     for (size_t i = 0; i < g_nintendoLogoData.size(); ++i)
     {
-        if (m_romData[g_nintendoLogoRomOffset + i] != g_nintendoLogoData[i]) { return false; }
+        if (m_romData[g_nintendoLogoRomOffset + i] != g_nintendoLogoData[i])
+        {
+            return false;
+        }
     }
     return true;
 }
@@ -91,7 +103,10 @@ auto Cartridge::RomSize() const noexcept -> size_t
 auto Cartridge::ValidHeaderChecksum() const noexcept -> bool
 {
     auto calculatedChecksum = 0x00_b;
-    for (size_t i = 0x0134; i < 0x014D; ++i) { calculatedChecksum = calculatedChecksum - m_romData[i] - 1_b; }
+    for (size_t i = 0x0134; i < 0x014D; ++i)
+    {
+        calculatedChecksum = calculatedChecksum - m_romData[i] - 1_b;
+    }
 
     return calculatedChecksum == m_romData[0x014D];
 }
@@ -104,11 +119,16 @@ auto Cartridge::RomPath() const noexcept -> const std::filesystem::path&
 {
     return m_romPath;
 }
-void Cartridge::WriteToAddress(uint16_t /*address*/, std::byte /*data*/) noexcept {}
+void Cartridge::WriteToAddress(uint16_t /*address*/, std::byte /*data*/) noexcept
+{
+}
 
 auto Cartridge::ReadFromAddress(uint16_t address) const noexcept -> std::byte
 {
-    if (address > g_romEndAddress) { return 0x00_b; }
+    if (address > g_romEndAddress)
+    {
+        return 0x00_b;
+    }
 
     return m_romData[address];
 }

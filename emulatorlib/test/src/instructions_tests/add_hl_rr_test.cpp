@@ -23,7 +23,7 @@ namespace
 struct InstructionPair
 {
     std::byte instruction;
-    std::function<Register16Bit&(CpuRegisters&)> sourceRegister;
+    std::function<Register16BitRef&(CpuRegisters&)> sourceRegister;
 };
 
 } // namespace
@@ -203,7 +203,10 @@ TEST_P(AddHlRRTest, ExecutingOpcode_AddsSelectedSourceRegister)
     m_cpu.Step();
 
     ASSERT_THAT(m_cpu.Registers().hlRegister, ::testing::Eq(0x1000 + source));
-    if (instruction != 0x29_b) { ASSERT_THAT(sourceRegister(m_cpu.Registers()), ::testing::Eq(source)); }
+    if (instruction != 0x29_b)
+    {
+        ASSERT_THAT(sourceRegister(m_cpu.Registers()), ::testing::Eq(source));
+    }
 }
 
 INSTANTIATE_TEST_SUITE_P(AddHlRRTest, AddHlRRTest,

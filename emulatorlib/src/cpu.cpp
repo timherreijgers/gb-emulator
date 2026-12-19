@@ -39,12 +39,18 @@ Cpu::Cpu(AddressBus& bus, InterruptAcknowledgeable& interruptAcknowledgeable)
 
 void Cpu::Step()
 {
-    if (m_handler.HasException()) { std::rethrow_exception(m_handler.Exception()); }
+    if (m_handler.HasException())
+    {
+        std::rethrow_exception(m_handler.Exception());
+    }
 
     const auto interruptEnableWasPending = m_registers.masterInterruptState == MasterInterruptState::PENDING;
     m_handler.m_handle.resume();
 
-    if (!m_handler.m_handle.done()) { return; }
+    if (!m_handler.m_handle.done())
+    {
+        return;
+    }
 
     if (interruptEnableWasPending && m_registers.masterInterruptState == MasterInterruptState::PENDING)
     {
@@ -69,7 +75,10 @@ void Cpu::Step()
     if (m_registers.masterInterruptState == MasterInterruptState::ENABLED)
     {
         const auto pending = m_interruptAcknowledgeable.HighestPriorityPending();
-        if (!pending) { return; }
+        if (!pending)
+        {
+            return;
+        }
 
         const auto interruptHandler
             = [&](AddressBus& addressBus, CpuRegisters& cpuRegisters) noexcept -> InstructionHandler {
