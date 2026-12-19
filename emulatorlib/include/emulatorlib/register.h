@@ -24,25 +24,25 @@ enum class UnmaskedBitValue : uint8_t
 template <typename T>
 struct Register
 {
-    using RawType = std::remove_cvref_t<T>;
+    using Type = std::remove_cvref_t<T>;
 
     T value;
-    RawType mask = static_cast<RawType>(UtilityLib::numeric_limits<RawType>::max());
+    Type mask = static_cast<Type>(UtilityLib::numeric_limits<Type>::max());
     UnmaskedBitValue unmaskedBitValue = UnmaskedBitValue::ZERO;
 
-    constexpr auto operator=(RawType t) -> Register&
+    constexpr auto operator=(Type t) -> Register&
     {
         value = (t & mask);
         return *this;
     }
 
-    constexpr operator RawType() const noexcept
+    constexpr operator Type() const noexcept
     {
-        return static_cast<RawType>(
-            (value & mask) | (unmaskedBitValue == UnmaskedBitValue::ONE ? static_cast<RawType>(~mask) : RawType{}));
+        return static_cast<Type>((value & mask)
+                                 | (unmaskedBitValue == UnmaskedBitValue::ONE ? static_cast<Type>(~mask) : Type{}));
     }
 
-    [[nodiscard]] constexpr auto operator+(const RawType& other) const noexcept -> RawType
+    [[nodiscard]] constexpr auto operator+(const Type& other) const noexcept -> Type
     {
         if constexpr (std::same_as<T, std::byte>)
         {
@@ -52,13 +52,13 @@ struct Register
         }
         else
         {
-            return static_cast<RawType>((value & mask) + other) & mask;
+            return static_cast<Type>((value & mask) + other) & mask;
         }
     }
 
-    constexpr void operator+=(const RawType& other) noexcept
+    constexpr void operator+=(const Type& other) noexcept
     {
-        if constexpr (std::same_as<RawType, std::byte>)
+        if constexpr (std::same_as<Type, std::byte>)
         {
             const auto lhs = std::to_integer<unsigned int>(value & mask);
             const auto rhs = std::to_integer<unsigned int>(other);
@@ -66,13 +66,13 @@ struct Register
         }
         else
         {
-            value = static_cast<RawType>((value & mask) + other) & mask;
+            value = static_cast<Type>((value & mask) + other) & mask;
         }
     }
 
-    [[nodiscard]] constexpr auto operator-(const RawType& other) const noexcept -> T
+    [[nodiscard]] constexpr auto operator-(const Type& other) const noexcept -> Type
     {
-        if constexpr (std::same_as<RawType, std::byte>)
+        if constexpr (std::same_as<Type, std::byte>)
         {
             const auto lhs = std::to_integer<unsigned int>(value & mask);
             const auto rhs = std::to_integer<unsigned int>(other);
@@ -80,13 +80,13 @@ struct Register
         }
         else
         {
-            return static_cast<RawType>((value & mask) - other) & mask;
+            return static_cast<Type>((value & mask) - other) & mask;
         }
     }
 
-    constexpr void operator-=(const RawType& other) noexcept
+    constexpr void operator-=(const Type& other) noexcept
     {
-        if constexpr (std::same_as<RawType, std::byte>)
+        if constexpr (std::same_as<Type, std::byte>)
         {
             const auto lhs = std::to_integer<unsigned int>(value & mask);
             const auto rhs = std::to_integer<unsigned int>(other);
@@ -94,61 +94,61 @@ struct Register
         }
         else
         {
-            value = static_cast<RawType>((value & mask) - other) & mask;
+            value = static_cast<Type>((value & mask) - other) & mask;
         }
     }
 
-    constexpr auto operator++(int) noexcept -> RawType
+    constexpr auto operator++(int) noexcept -> Type
     {
         return value++;
     }
 
-    constexpr auto operator--(int) noexcept -> RawType
+    constexpr auto operator--(int) noexcept -> Type
     {
         return value--;
     }
 
-    constexpr auto operator&=(RawType other) noexcept -> Register<T>&
+    constexpr auto operator&=(Type other) noexcept -> Register<T>&
     {
         value &= other;
         value &= mask;
         return *this;
     }
 
-    constexpr auto operator|=(RawType other) noexcept -> Register<T>&
+    constexpr auto operator|=(Type other) noexcept -> Register<T>&
     {
         value |= other;
         value &= mask;
         return *this;
     }
 
-    constexpr auto operator^=(RawType other) noexcept -> Register<T>&
+    constexpr auto operator^=(Type other) noexcept -> Register<T>&
     {
         value ^= other;
         value &= mask;
         return *this;
     }
 
-    [[nodiscard]] constexpr auto operator<=>(const Register<RawType>& other) const noexcept
+    [[nodiscard]] constexpr auto operator<=>(const Register<Type>& other) const noexcept
     {
         return value <=> other.value;
     }
 
-    [[nodiscard]] constexpr auto operator<=>(const RawType& other) const noexcept
+    [[nodiscard]] constexpr auto operator<=>(const Type& other) const noexcept
     {
         return value <=> other;
     }
 
     [[nodiscard]]
     constexpr auto LowerByteAsRegister() const noexcept -> Register<std::byte&>
-        requires std::same_as<RawType, std::uint16_t>
+        requires std::same_as<Type, std::uint16_t>
     {
         return Register<std::byte&>{*reinterpret_cast<std::byte *>(&value), static_cast<std::byte>(mask)};
     }
 
     [[nodiscard]]
     constexpr auto UpperByteAsRegister() const noexcept -> Register<std::byte&>
-        requires std::same_as<RawType, std::uint16_t>
+        requires std::same_as<Type, std::uint16_t>
     {
         return Register<std::byte&>{*(reinterpret_cast<std::byte *>(&value) + 1), static_cast<std::byte>(mask >> 8)};
     }
