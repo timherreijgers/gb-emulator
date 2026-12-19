@@ -34,7 +34,10 @@ inline auto InterruptHandler(InterruptAcknowledgeable& interruptController, Addr
     addressBus.WriteToAddress(cpuRegisters.stackPointer, static_cast<std::byte>(cpuRegisters.programCounter.value));
     cpuRegisters.programCounter = GetInterruptAddress(pending);
 
-    if (pending) { interruptController.Acknowledge(*pending); }
+    if (pending)
+    {
+        interruptController.Acknowledge(*pending);
+    }
     co_yield std::monostate{};
 
     co_return;

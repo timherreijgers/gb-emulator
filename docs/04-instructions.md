@@ -26,26 +26,26 @@ auto Execute<Name>(AddressBus& addressBus, CpuRegisters& cpuRegisters) -> Instru
 Lambda-based register accessors used with the template pattern:
 
 ```cpp
-using RegisterA = decltype([](CpuRegisters& registers) -> Register8Bit& { return registers.accumulator; });
-using RegisterBC = decltype([](CpuRegisters& registers) -> Register16Bit& { return registers.bcRegister; });
+using RegisterA = decltype([](CpuRegisters& registers) -> Register8BitRef& { return registers.accumulator; });
+using RegisterBC = decltype([](CpuRegisters& registers) -> Register16BitRef& { return registers.bcRegister; });
 ```
 
 All available: `RegisterA`, `RegisterB`, `RegisterC`, `RegisterD`, `RegisterE`, `RegisterH`, `RegisterL`,
-`RegisterAF`, `RegisterBC`, `RegisterDE`, `RegisterHL`, `RegisterSP`
+`RegisterZ`, `RegisterAF`, `RegisterBC`, `RegisterDE`, `RegisterHL`, `RegisterSP`
 
 ### 16-bit Modifiers
 
 ```cpp
-using Register16BitIncrement = decltype([](Register16Bit& reg) { reg.value++; });
-using Register16BitDecrement = decltype([](Register16Bit& reg) { reg.value--; });
-using RegisterNoModifier = decltype([](Register16Bit& /*reg*/) {});
+using Register16BitIncrement = decltype([](Register16BitRef& reg) { reg.value++; });
+using Register16BitDecrement = decltype([](Register16BitRef& reg) { reg.value--; });
+using RegisterNoModifier = decltype([](Register16BitRef& /*reg*/) {});
 ```
 
 ## Register Concepts (`instruction_handlers/register_concepts.h`)
 
 ```cpp
-template <typename T> concept ReturnsRegister8Bit  // T(registers) -> Register8Bit&
-template <typename T> concept ReturnsRegister16Bit // T(registers) -> Register16Bit&
+template <typename T> concept ReturnsRegister8Bit  // T(registers) -> Register8BitRef&
+template <typename T> concept ReturnsRegister16Bit // T(registers) -> Register16BitRef&
 template <typename T> concept RegisterModifier8Bit // t(reg) -> void
 template <typename T> concept RegisterModifier16Bit // t(reg) -> void
 template <typename T> concept RegisterModifier      // either 8-bit or 16-bit modifier

@@ -49,7 +49,10 @@ template <size_t RomSize, size_t DataSize>
                                               std::array<std::byte, DataSize> data, size_t startAddress)
     -> std::array<std::byte, RomSize>
 {
-    for (size_t i = 0; i < DataSize; ++i) { romData[startAddress + i] = data[i]; }
+    for (size_t i = 0; i < DataSize; ++i)
+    {
+        romData[startAddress + i] = data[i];
+    }
     return romData;
 }
 
@@ -57,7 +60,10 @@ template <size_t RomSize>
 [[nodiscard]] constexpr auto EmplaceDataInRom(std::array<std::byte, RomSize> romData, std::string_view data,
                                               size_t startAddress) -> std::array<std::byte, RomSize>
 {
-    for (size_t i = 0; i < data.size(); ++i) { romData[startAddress + i] = static_cast<std::byte>(data[i]); }
+    for (size_t i = 0; i < data.size(); ++i)
+    {
+        romData[startAddress + i] = static_cast<std::byte>(data[i]);
+    }
     return romData;
 }
 
@@ -73,7 +79,10 @@ template <size_t Size>
 constexpr auto CalculateChecksum(std::array<std::byte, Size> data) -> std::byte
 {
     auto checksum = 0x00_b;
-    for (size_t i = 0; i < Size; ++i) { checksum = checksum - data[i] - 1_b; }
+    for (size_t i = 0; i < Size; ++i)
+    {
+        checksum = checksum - data[i] - 1_b;
+    }
     return checksum;
 }
 
@@ -88,7 +97,10 @@ struct CartridgeHeaderRomSizePair
 {
     std::array<CartridgeHeaderRomSizePair, 0x100> pairs{};
 
-    for (size_t i = 0; i <= 0xFF; ++i) { pairs[i] = {static_cast<std::byte>(i), i > 0x08}; }
+    for (size_t i = 0; i <= 0xFF; ++i)
+    {
+        pairs[i] = {static_cast<std::byte>(i), i > 0x08};
+    }
 
     return pairs;
 }
@@ -113,7 +125,10 @@ protected:
         romFile.close();
     }
 
-    void TearDown() override { std::filesystem::remove(m_romPath); }
+    void TearDown() override
+    {
+        std::filesystem::remove(m_romPath);
+    }
 
     std::filesystem::path m_romPath;
 };
@@ -260,7 +275,10 @@ TEST_P(CartridgeHeaderRomSizeTest, Test)
     const auto rom = EmplaceDataInRom(CreateEmptyRomOfSize<0x200>(), romSizeHeaderByte, 0x0148);
     WriteRomToDisk(rom);
 
-    if (shouldThrow) { ASSERT_THROW(Cartridge{CartridgeHeaderTest::m_romPath}, InvalidRomException); }
+    if (shouldThrow)
+    {
+        ASSERT_THROW(Cartridge{CartridgeHeaderTest::m_romPath}, InvalidRomException);
+    }
     else
     {
         // We're always throwing due to the fact we can't allocate std::arrays of 8MB on the stack. If we get the

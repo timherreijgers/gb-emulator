@@ -21,7 +21,10 @@ constexpr auto ExecuteCall = [](AddressBus& addressBus, CpuRegisters& cpuRegiste
     cpuRegisters.wRegister = addressBus.ReadFromAddress(cpuRegisters.programCounter++);
     co_yield std::monostate{};
 
-    if (!Predicate{}(cpuRegisters)) { co_return; }
+    if (!Predicate{}(cpuRegisters))
+    {
+        co_return;
+    }
 
     cpuRegisters.stackPointer--;
     co_yield std::monostate{};

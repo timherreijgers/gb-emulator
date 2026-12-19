@@ -22,7 +22,7 @@ struct ResInstruction
 {
     std::byte instruction;
     std::byte bitMask;
-    std::function<Register8Bit&(CpuRegisters&)> targetRegister;
+    std::function<Register8BitRef&(CpuRegisters&)> targetRegister;
 };
 
 } // namespace
@@ -30,7 +30,10 @@ struct ResInstruction
 class ResRegisterTest : public InstructionTestBase, public ::testing::WithParamInterface<ResInstruction>
 {
 protected:
-    void SetUp() override { m_program.WriteProgram({0xCB_b, GetParam().instruction}); }
+    void SetUp() override
+    {
+        m_program.WriteProgram({0xCB_b, GetParam().instruction});
+    }
 };
 
 TEST_P(ResRegisterTest, ExecutingOpcode_ClearsSelectedBitAndPreservesFlags)

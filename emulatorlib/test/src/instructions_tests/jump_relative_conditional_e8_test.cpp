@@ -44,8 +44,7 @@ protected:
 TEST_P(JumpRelativeConditionalE8Test, JumpsWhenConditionIsMet)
 {
     const auto& [instruction, flagsWhenJumping, flagsWhenNotJumping, offset, expectedZResult, expectedWRegister,
-                 expectedProgramCounterAfterJump]
-        = GetParam();
+                 expectedProgramCounterAfterJump] = GetParam();
     m_cpu.Registers().flags = flagsWhenJumping;
 
     m_cpu.Step();
@@ -68,8 +67,7 @@ TEST_P(JumpRelativeConditionalE8Test, JumpsWhenConditionIsMet)
 TEST_P(JumpRelativeConditionalE8Test, ContinuesWhenConditionIsNotMet)
 {
     const auto& [instruction, flagsWhenJumping, flagsWhenNotJumping, offset, expectedZResult, expectedWRegister,
-                 expectedProgramCounterAfterJump]
-        = GetParam();
+                 expectedProgramCounterAfterJump] = GetParam();
     m_cpu.Registers().flags = flagsWhenNotJumping;
 
     m_cpu.Step();

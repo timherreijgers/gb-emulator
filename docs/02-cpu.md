@@ -59,7 +59,8 @@ No pending source at that point selects `0x0000` without acknowledgement. See
 
 ## CpuRegisters (`emulatorlib/include/emulatorlib/cpu_registers.h`)
 
-All CPU registers. Uses a layered design with backing storage and `Register<T>` wrappers.
+All CPU registers. Uses private backing storage and reference-backed `Register<T>` wrappers. `CpuRegisters` is
+neither copyable nor movable so its register references remain attached to its own storage.
 
 ### Register Pairs (16-bit)
 | Register | Backing        | Purpose          |
@@ -74,7 +75,7 @@ All CPU registers. Uses a layered design with backing storage and `Register<T>` 
 
 ### Register Bytes (8-bit)
 - Each 16-bit register exposes `.UpperByteAsRegister()` and `.LowerByteAsRegister()` 
-- These return `Register8Bit` references that share the same backing memory
+- These return `Register8BitRef` views by value that share the same backing memory
 - E.g., `accumulator` references the upper byte of `afRegister`, `flags` references the lower byte
 
 ### Special Registers
@@ -117,12 +118,14 @@ named flag values remain defined in `cpu_flags.cpp`.
 ## Register Class (`emulatorlib/include/emulatorlib/register.h`)
 
 A template wrapper `Register<T>` that applies a mask to selected operations:
-- `value` — reference to backing storage
+- `value` — owned storage when `T` is a value type, or a reference to external storage when `T` is a reference
+- `RawType` — `T` without cv-qualifiers and references; `Register8Bit`/`Register16Bit` own their values, while
+  `Register8BitRef`/`Register16BitRef` refer to external storage
 - `mask` — bits retained by masked writes and conversions
-- `unmaskedBitValue` — when `UnmaskedBitValue::ONE`, conversion to `T` synthesizes ones outside the mask
+- `unmaskedBitValue` — when `UnmaskedBitValue::ONE`, conversion to `RawType` synthesizes ones outside the mask
 - Assignment, `+=`, `-=`, `&=`, `|=`, and `^=` apply the mask; `+` and `-` perform arithmetic on the masked current value, then mask the result
-- Conversion to `T` returns `value & mask` by default; the optional read behavior is described in [Registers](09-registers.md)
-- `LowerByteAsRegister()` / `UpperByteAsRegister()` — expose byte sub-registers (only for `Register16Bit`)
+- Conversion to `RawType` returns `value & mask` by default; the optional read behavior is described in [Registers](09-registers.md)
+- `LowerByteAsRegister()` / `UpperByteAsRegister()` — expose byte sub-register views for 16-bit registers
 - Post-increment/decrement and comparisons operate directly on backing values
 - `PrintTo(const Register&, std::ostream*)` — Google Test diagnostic printer; formats the backing value as
   `Register{<value>}` without applying the register mask
