@@ -129,7 +129,7 @@ struct Register
         return *this;
     }
 
-    [[nodiscard]] constexpr auto operator<=>(const Register<Type>& other) const noexcept
+    [[nodiscard]] constexpr auto operator<=>(const Register<T>& other) const noexcept
     {
         return value <=> other.value;
     }
@@ -147,7 +147,21 @@ struct Register
     }
 
     [[nodiscard]]
+    constexpr auto LowerByteAsRegister() noexcept -> Register<std::byte&>
+        requires std::same_as<Type, std::uint16_t>
+    {
+        return Register<std::byte&>{*reinterpret_cast<std::byte *>(&value), static_cast<std::byte>(mask)};
+    }
+
+    [[nodiscard]]
     constexpr auto UpperByteAsRegister() const noexcept -> Register<std::byte&>
+        requires std::same_as<Type, std::uint16_t>
+    {
+        return Register<std::byte&>{*(reinterpret_cast<std::byte *>(&value) + 1), static_cast<std::byte>(mask >> 8)};
+    }
+
+    [[nodiscard]]
+    constexpr auto UpperByteAsRegister() noexcept -> Register<std::byte&>
         requires std::same_as<Type, std::uint16_t>
     {
         return Register<std::byte&>{*(reinterpret_cast<std::byte *>(&value) + 1), static_cast<std::byte>(mask >> 8)};
