@@ -16,11 +16,11 @@ namespace EmulatorLib
 {
 
 Cpu::Cpu(AddressBus& bus, InterruptAcknowledgeable& interruptAcknowledgeable)
-    : m_bus(bus)
-    , m_interruptAcknowledgeable(interruptAcknowledgeable)
-    , m_opcodeHandlers(CreateOpcodeHandlers())
-    , m_extendedOpcodeHandlers(CreateExtendedOpcodeHandlers())
-    , m_handler(m_opcodeHandlers[0x00].handler(bus, m_registers))
+    : m_bus(bus),
+      m_interruptAcknowledgeable(interruptAcknowledgeable),
+      m_opcodeHandlers(CreateOpcodeHandlers()),
+      m_extendedOpcodeHandlers(CreateExtendedOpcodeHandlers()),
+      m_handler(m_opcodeHandlers[0x00].handler(bus, m_registers))
 {
     m_registers.instructionRegister = 0x00_b;
     m_registers.accumulator = 0x01_b;

@@ -18,7 +18,11 @@ namespace
 constexpr auto g_interruptRequestedRegisterAddress = 0xFF0F_u16;
 constexpr auto g_interruptEnableRegisterAddress = 0xFFFF_u16;
 constexpr std::array g_interruptsByPriority{
-    Interrupt::VBlank, Interrupt::Lcd, Interrupt::Timer, Interrupt::Serial, Interrupt::Joypad,
+    Interrupt::VBlank,
+    Interrupt::Lcd,
+    Interrupt::Timer,
+    Interrupt::Serial,
+    Interrupt::Joypad,
 };
 
 } // namespace

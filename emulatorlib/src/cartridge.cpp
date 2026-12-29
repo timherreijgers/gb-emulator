@@ -69,7 +69,9 @@ constexpr std::array<std::byte, 4 * 12> g_nintendoLogoData
 
 } // namespace
 
-Cartridge::Cartridge(std::filesystem::path romPath) : m_romPath(std::move(romPath)), m_romData(LoadRomData(m_romPath))
+Cartridge::Cartridge(std::filesystem::path romPath)
+    : m_romPath(std::move(romPath)),
+      m_romData(LoadRomData(m_romPath))
 {
 }
 

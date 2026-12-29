@@ -30,8 +30,9 @@ TEST(FlagHelpersTest, ApplyingSubtractionFlags_SetsZeroHalfCarryAndCarryAndSetsS
 
     ApplySubtractionFlags(registers, 0x00_b, 0x88_b);
 
-    ASSERT_THAT(registers.flags, ::testing::Eq(CpuFlags::Zero.AsByte() | CpuFlags::HalfCarry.AsByte()
-                                               | CpuFlags::Carry.AsByte() | CpuFlags::Subtract.AsByte()));
+    ASSERT_THAT(registers.flags,
+                ::testing::Eq(CpuFlags::Zero.AsByte() | CpuFlags::HalfCarry.AsByte() | CpuFlags::Carry.AsByte()
+                              | CpuFlags::Subtract.AsByte()));
 }
 
 TEST(FlagHelpersTest, ApplyingAndFlags_SetsZeroHalfCarry)

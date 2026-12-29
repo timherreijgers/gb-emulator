@@ -30,9 +30,9 @@ constexpr auto ExecuteAddHlRR
                          | ((carryPerBit & UtilityLib::BitMask<7>) > 0x00_b ? CpuFlags::Carry.AsByte() : 0x00_b);
     co_yield std::monostate{};
 
-    const auto [highResult, highCarry]
-        = UtilityLib::AddWithCarryIn(cpuRegisters.hRegister.value, static_cast<std::byte>(source >> 8),
-                                     CarryIn(cpuRegisters));
+    const auto [highResult, highCarry] = UtilityLib::AddWithCarryIn(cpuRegisters.hRegister.value,
+                                                                    static_cast<std::byte>(source >> 8),
+                                                                    CarryIn(cpuRegisters));
     cpuRegisters.hRegister = highResult;
     cpuRegisters.flags = (cpuRegisters.flags.value & CpuFlags::Zero.AsByte())
                          | ((highCarry & UtilityLib::BitMask<3>) > 0x00_b ? CpuFlags::HalfCarry.AsByte() : 0x00_b)

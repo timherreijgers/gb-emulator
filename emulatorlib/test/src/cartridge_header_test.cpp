@@ -198,7 +198,8 @@ TEST_F(CartridgeHeaderTest, ValidHeaderChecksum_WithValidChecksum_ReturnsTrue)
 {
     constexpr auto expectedChecksum = CalculateChecksum(g_headers);
     constexpr auto rom = EmplaceDataInRom(EmplaceDataInRom(CreateEmptyRomOfSize<0x8000>(), g_headers, 0x0134),
-                                          expectedChecksum, 0x014D);
+                                          expectedChecksum,
+                                          0x014D);
 
     WriteRomToDisk(rom);
     Cartridge cartridge(m_romPath);
@@ -210,7 +211,8 @@ TEST_F(CartridgeHeaderTest, ValidHeaderChecksum_WithInvalidChecksum_ReturnsFalse
 {
     constexpr auto expectedChecksum = CalculateChecksum(g_headers);
     constexpr auto rom = EmplaceDataInRom(EmplaceDataInRom(CreateEmptyRomOfSize<0x8000>(), g_headers, 0x0134),
-                                          expectedChecksum + 1, 0x014D);
+                                          expectedChecksum + 1,
+                                          0x014D);
 
     WriteRomToDisk(rom);
     Cartridge cartridge(m_romPath);
