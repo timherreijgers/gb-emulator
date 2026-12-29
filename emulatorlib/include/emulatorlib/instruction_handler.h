@@ -67,7 +67,8 @@ struct InstructionHandler
     using handle = std::coroutine_handle<promise_type>;
     handle m_handle;
 
-    explicit InstructionHandler(promise_type * promise) : m_handle(handle::from_promise(*promise))
+    explicit InstructionHandler(promise_type * promise)
+        : m_handle(handle::from_promise(*promise))
     {
     }
 

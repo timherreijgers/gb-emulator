@@ -102,8 +102,8 @@ TEST_F(LoadHLFromSPPlusETest, ExecutingOpCode_AdditionSetsHalfCarryAndCarryFlags
     m_cpu.Registers().stackPointer = stackPointer;
     m_cpu.Registers().hlRegister = initialHl;
 
-    ExecuteInstructionAndValidateSteps(initialHl, stackPointer, offset, 0x1300,
-                                       (CpuFlags::HalfCarry | CpuFlags::Carry).AsByte());
+    ExecuteInstructionAndValidateSteps(
+        initialHl, stackPointer, offset, 0x1300, (CpuFlags::HalfCarry | CpuFlags::Carry).AsByte());
 }
 
 } // namespace EmulatorLib::Test

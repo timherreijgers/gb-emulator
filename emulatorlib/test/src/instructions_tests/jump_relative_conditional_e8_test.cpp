@@ -43,8 +43,14 @@ protected:
 
 TEST_P(JumpRelativeConditionalE8Test, JumpsWhenConditionIsMet)
 {
-    const auto& [instruction, flagsWhenJumping, flagsWhenNotJumping, offset, expectedZResult, expectedWRegister,
-                 expectedProgramCounterAfterJump] = GetParam();
+    const auto& [instruction,
+                 flagsWhenJumping,
+                 flagsWhenNotJumping,
+                 offset,
+                 expectedZResult,
+                 expectedWRegister,
+                 expectedProgramCounterAfterJump]
+        = GetParam();
     m_cpu.Registers().flags = flagsWhenJumping;
 
     m_cpu.Step();
@@ -66,8 +72,14 @@ TEST_P(JumpRelativeConditionalE8Test, JumpsWhenConditionIsMet)
 
 TEST_P(JumpRelativeConditionalE8Test, ContinuesWhenConditionIsNotMet)
 {
-    const auto& [instruction, flagsWhenJumping, flagsWhenNotJumping, offset, expectedZResult, expectedWRegister,
-                 expectedProgramCounterAfterJump] = GetParam();
+    const auto& [instruction,
+                 flagsWhenJumping,
+                 flagsWhenNotJumping,
+                 offset,
+                 expectedZResult,
+                 expectedWRegister,
+                 expectedProgramCounterAfterJump]
+        = GetParam();
     m_cpu.Registers().flags = flagsWhenNotJumping;
 
     m_cpu.Step();
@@ -97,7 +109,8 @@ INSTANTIATE_TEST_SUITE_P(
                       ConditionalRelativeJump{0x38_b, 0x10_b, 0x00_b, 0xFB_b, 0xFD_b, 0x00_b, 0x00FE},
                       ConditionalRelativeJump{0x38_b, 0x10_b, 0x00_b, 0x00_b, 0x02_b, 0x01_b, 0x0103}),
     [](const testing::TestParamInfo<JumpRelativeConditionalE8Test::ParamType>& info) {
-        return std::format("{}_OFFSET_{:02X}", OpCodeToInstructionName(info.param.instruction),
+        return std::format("{}_OFFSET_{:02X}",
+                           OpCodeToInstructionName(info.param.instruction),
                            std::to_integer<std::uint8_t>(info.param.offset));
     });
 

@@ -37,7 +37,8 @@ public:
 private:
     uint8_t m_value = 0;
 
-    explicit constexpr CpuFlags(uint8_t value) : m_value(value)
+    explicit constexpr CpuFlags(uint8_t value)
+        : m_value(value)
     {
     }
 };

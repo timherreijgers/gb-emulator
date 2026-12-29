@@ -19,7 +19,8 @@ namespace EmulatorLib::Test
 class ProgramStub : public AddressBusAddressable
 {
 public:
-    explicit constexpr ProgramStub(size_t offset) : m_offset(offset)
+    explicit constexpr ProgramStub(size_t offset)
+        : m_offset(offset)
     {
     }
 
