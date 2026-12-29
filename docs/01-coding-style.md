@@ -57,12 +57,14 @@ semantic conventions in this document still apply independently.
 - The column limit is 120; let the formatter choose wrapping rather than manually aligning long expressions.
 - Multiline class, struct, enum, namespace, function, control-statement, and `extern` blocks use next-line opening
   braces. Union braces stay on the declaration line. Braces themselves are not indented.
-- Short case labels and loops may stay on one line. Short `if` statements without `else` may also stay on one line.
-  Blocks and function bodies remain multiline; inline-context lambdas may be compacted by the formatter.
+- Case labels and their statements use separate lines. Short loops may stay on one line. Short `if` statements without
+  `else` may also stay on one line. Blocks and function bodies remain multiline; inline-context lambdas may be compacted
+  by the formatter.
 - Put `else` and `catch` on a new line. Do not indent namespace contents or `case` labels relative to their container.
   Access labels align with the class declaration; members are indented four spaces.
 - Break before binary operators, including assignment, when wrapping; break after ternary operators. Constructor
-  initializer lists break before commas. Arguments and parameters may share a line when they fit.
+  initializer lists break before the colon and are not packed. Function-call arguments may share a line when they fit,
+  but are not packed when wrapping; parameters may be packed.
 - Use middle pointer alignment (`Type * name`) and left reference alignment (`Type& name`). Put a space before
   control-statement parentheses, but not function-call parentheses or inside parentheses, brackets, or angle brackets.
 - Keep at most two consecutive empty lines and no initial empty lines inside blocks. Comments are reflowed;

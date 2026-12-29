@@ -6,6 +6,8 @@ The address bus connects the CPU to the registered `AddressBusAddressable` objec
 cartridge, work RAM, and an `InterruptController` in `main.cpp`.
 The controller exposes IF at `0xFF0F` and IE at `0xFFFF`, but the complete Game Boy address map is not implemented.
 See [Interrupt subsystem](08-interrupts.md) for its interfaces and current limitations.
+`Ppu` also implements `AddressBusAddressable` for a small LCD register map, but `main.cpp` does not instantiate or
+connect it to the bus. See [PPU](10-ppu.md) for its implemented addresses and limitations.
 
 ### Design
 - Constructor takes `std::vector<std::reference_wrapper<AddressBusAddressable>> devices`

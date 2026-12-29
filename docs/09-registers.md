@@ -31,6 +31,8 @@ For example, an 8-bit register with backing value `0x00`, mask `0x0F`, and `unma
 
 The default preserves existing register behavior. IF uses mask `0x1F` with this option enabled, yielding `0xE0`
 when no interrupt is requested. IE uses an unmasked owned register so its upper bits retain written values.
+`PpuRegisters::stat` uses mask `0x7F` with this option enabled: its backing value starts at `0x00`, while conversion
+and reads through the PPU return `0x80` until the lower bits are set. Writes retain only those lower seven bits.
 
 The option affects conversion only: direct `.value` access, comparisons, post-increment/decrement, and diagnostic
 printing still use backing storage. Arithmetic retains its existing mask behavior. Callers must not treat a
