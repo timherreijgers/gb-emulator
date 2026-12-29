@@ -53,6 +53,7 @@ protected:
 | `cartridge_test.cpp`                                        | ROM loading, data access                                                                 |
 | `cartridge_header_test.cpp`                                 | Nintendo logo, title, cartridge type, ROM size, checksum validation                      |
 | `ram_test.cpp`                                              | Initial RAM contents and read/write access                                               |
+| `ppu/ppu_registers_test.cpp`                                | PPU register defaults and address-based backing-register reads and writes               |
 | `masked_register_test.cpp`                                  | Reference-backed register masks, synthesized read-one bits, XOR assignment, and byte sub-register propagation |
 | `flag_helpers_test.cpp`                                     | Addition, subtraction, AND, OR, and XOR flag calculations                                |
 

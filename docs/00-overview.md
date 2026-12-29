@@ -45,6 +45,7 @@ gb-emulator/
 - [CMake build system](07-cmake.md)
 - [Interrupt subsystem](08-interrupts.md)
 - [Registers](09-registers.md)
+- [PPU](10-ppu.md)
 
 ## Building
 
@@ -81,9 +82,11 @@ The emulator follows a device-interconnect model:
 - **Cartridge** loads ROM bytes and checks ROM-size metadata; logo and header-checksum checks are separate queries, and
   MBC banking is not implemented
 - **Ram** provides a fixed 8 KiB region at `0xC000–0xDFFF`; echo RAM and other memory-mapped devices are not implemented
+- **Ppu** exposes a small LCD register map at `0xFF40–0xFF45`, including `STAT` read-one behavior, but is not connected
+  by `main.cpp` and does not implement scanline timing or rendering; see [PPU](10-ppu.md)
 - `main.cpp` connects the cartridge, work RAM, and interrupt controller to the bus, passes the controller to
   the CPU, and runs `Cpu::Step()` until an exception is raised
-- There is no display, audio, or complete console/peripheral emulation
+- There is no display rendering, audio, or complete console/peripheral emulation
 
 ## Key Conventions
 
