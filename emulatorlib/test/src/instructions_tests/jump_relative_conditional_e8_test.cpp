@@ -49,8 +49,7 @@ TEST_P(JumpRelativeConditionalE8Test, JumpsWhenConditionIsMet)
                  offset,
                  expectedZResult,
                  expectedWRegister,
-                 expectedProgramCounterAfterJump]
-        = GetParam();
+                 expectedProgramCounterAfterJump] = GetParam();
     m_cpu.Registers().flags = flagsWhenJumping;
 
     m_cpu.Step();
@@ -78,8 +77,7 @@ TEST_P(JumpRelativeConditionalE8Test, ContinuesWhenConditionIsNotMet)
                  offset,
                  expectedZResult,
                  expectedWRegister,
-                 expectedProgramCounterAfterJump]
-        = GetParam();
+                 expectedProgramCounterAfterJump] = GetParam();
     m_cpu.Registers().flags = flagsWhenNotJumping;
 
     m_cpu.Step();
